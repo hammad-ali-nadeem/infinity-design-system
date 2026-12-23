@@ -1,0 +1,125 @@
+
+.infinity-input-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  font-family: var(--ds-font-family-sans);
+}
+
+.infinity-input-label {
+  color: var(--ds-text);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.infinity-input-required {
+  color: var(--ds-danger);
+}
+
+.infinity-input {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  width: 100%;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-background);
+  transition:
+    border-color var(--ds-motion-duration-fast) var(--ds-motion-easing-standard),
+    box-shadow var(--ds-motion-duration-fast) var(--ds-motion-easing-standard);
+}
+
+.infinity-input:focus-within {
+  border-color: var(--ds-primary);
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+}
+
+.infinity-input--sm {
+  min-height: 32px;
+  padding: 0 var(--ds-space-2);
+}
+
+.infinity-input--md {
+  min-height: 40px;
+  padding: 0 var(--ds-space-3);
+}
+
+.infinity-input--lg {
+  min-height: 48px;
+  padding: 0 var(--ds-space-4);
+}
+
+.infinity-input-control {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ds-text);
+  font: inherit;
+  font-size: var(--ds-font-size-sm);
+}
+
+.infinity-input-control::placeholder {
+  color: var(--ds-text-secondary);
+  opacity: 0.75;
+}
+
+.infinity-input--error {
+  border-color: var(--ds-danger);
+}
+
+.infinity-input--error:focus-within {
+  border-color: var(--ds-danger);
+  box-shadow: 0 0 0 3px rgb(239 68 68 / 12%);
+}
+
+.infinity-input--success {
+  border-color: var(--ds-success);
+}
+
+.infinity-input--disabled {
+  opacity: 0.55;
+  background: var(--ds-surface);
+  cursor: not-allowed;
+}
+
+.infinity-input--readonly {
+  background: var(--ds-surface);
+}
+
+.infinity-input-control:disabled,
+.infinity-input-control[readonly] {
+  cursor: not-allowed;
+}
+
+.infinity-input--full-width {
+  width: 100%;
+}
+
+.infinity-input-content {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--ds-text-secondary);
+}
+
+.infinity-input-message {
+  margin: 0;
+  color: var(--ds-text-secondary);
+  font-size: var(--ds-font-size-xs);
+  line-height: var(--ds-line-height-normal);
+}
+
+.infinity-input-message--error {
+  color: var(--ds-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-input {
+    transition: none;
+  }
+}
