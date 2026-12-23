@@ -2,6 +2,7 @@
 import {
   forwardRef,
   useId,
+  useState,
   type InputHTMLAttributes,
   type ReactNode,
 } from "react";
@@ -14,29 +15,17 @@ export type InputStatus = "default" | "error" | "success";
 
 export interface InputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
-  /** Visible label displayed above the input. */
   label?: string;
-
-  /** Supporting text displayed below the input. */
   helperText?: string;
-
-  /** Error message displayed below the input. */
   errorMessage?: string;
-
-  /** Visual validation state. */
   status?: InputStatus;
-
-  /** Input height and spacing. */
   size?: InputSize;
-
-  /** Content displayed before the input value. */
   leadingContent?: ReactNode;
-
-  /** Content displayed after the input value. */
   trailingContent?: ReactNode;
-
-  /** Makes the input occupy the available width. */
   fullWidth?: boolean;
+
+  /** Displays an accessible show/hide button for password inputs. */
+  passwordToggle?: boolean;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
@@ -51,6 +40,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       leadingContent,
       trailingContent,
       fullWidth = true,
+      passwordToggle = false,
+      type = "text",
       required,
       disabled,
       readOnly,
@@ -65,7 +56,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     const helperId = `${inputId}-helper`;
     const errorId = `${inputId}-error`;
 
+    const [passwordVisible, setPasswordVisible] = useState(false);
+
+    const isPassword = type === "password";
+    const showPasswordToggle = isPassword && passwordToggle;
+
+    const inputType =
+      showPasswordToggle && passwordVisible ? "text" : type;
+
     const hasError = status === "error" || Boolean(errorMessage);
+
     const describedBy = [
       ariaDescribedBy,
       helperText && !hasError ? helperId : undefined,
@@ -116,6 +116,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             {...props}
             ref={ref}
             id={inputId}
+            type={inputType}
             className="infinity-input-control"
             required={required}
             disabled={disabled}
@@ -128,6 +129,24 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             <span className="infinity-input-content infinity-input-content--trailing">
               {trailingContent}
             </span>
+          )}
+
+          {showPasswordToggle && (
+            <button
+              type="button"
+              className="infinity-input-password-toggle"
+              onClick={() =>
+                setPasswordVisible((visible) => !visible)
+              }
+              disabled={disabled}
+              aria-label={
+                passwordVisible ? "Hide password" : "Show password"
+              }
+              aria-pressed={passwordVisible}
+              aria-controls={inputId}
+            >
+              {passwordVisible ? "Hide" : "Show"}
+            </button>
           )}
         </div>
 

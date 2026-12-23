@@ -123,3 +123,32 @@
     transition: none;
   }
 }
+
+
+.infinity-input-password-toggle {
+  flex-shrink: 0;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-primary);
+  font: inherit;
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  cursor: pointer;
+}
+
+.infinity-input-password-toggle:hover:not(:disabled) {
+  color: var(--ds-primary-hover);
+  text-decoration: underline;
+}
+
+.infinity-input-password-toggle:focus-visible {
+  outline: 2px solid var(--ds-primary);
+  outline-offset: 2px;
+}
+
+.infinity-input-password-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

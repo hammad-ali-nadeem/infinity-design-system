@@ -118,11 +118,13 @@ export default function App() {
           <div className="demo-group">
             <h3>Password input</h3>
             <Input
-              label="Password"
-              type="password"
-              placeholder="Enter password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
+            label="Password"
+            type="password"
+            passwordToggle
+            placeholder="Enter password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            helperText="Use the Show button to reveal your password."
             />
           </div>
 
