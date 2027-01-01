@@ -1,0 +1,59 @@
+
+.ds-helper-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+  color: var(--ds-color-text-secondary, #6b7280);
+  line-height: 1.5;
+}
+
+.ds-helper-text[data-size="sm"] {
+  font-size: 12px;
+}
+
+.ds-helper-text[data-size="md"] {
+  font-size: 13px;
+}
+
+.ds-helper-text[data-size="lg"] {
+  font-size: 14px;
+}
+
+.ds-helper-text[data-variant="default"] {
+  color: var(--ds-color-text-secondary, #6b7280);
+}
+
+.ds-helper-text[data-variant="success"] {
+  color: var(--ds-color-success, #16a34a);
+}
+
+.ds-helper-text[data-variant="warning"] {
+  color: var(--ds-color-warning, #d97706);
+}
+
+.ds-helper-text[data-variant="danger"] {
+  color: var(--ds-color-danger, #dc2626);
+}
+
+.ds-helper-text[data-variant="info"] {
+  color: var(--ds-color-info, #2563eb);
+}
+
+.ds-helper-text__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: inherit;
+}
+
+.ds-helper-text__icon svg {
+  width: 1em;
+  height: 1em;
+}
+
+.ds-helper-text__content {
+  min-width: 0;
+}

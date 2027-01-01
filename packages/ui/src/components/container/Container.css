@@ -1,0 +1,51 @@
+
+.infinity-container {
+  --container-padding: 24px;
+
+  width: 100%;
+  max-width: var(--infinity-container-max-width, 1200px);
+  margin-right: auto;
+  margin-left: auto;
+  box-sizing: border-box;
+}
+
+.infinity-container--sm {
+  --infinity-container-max-width: 640px;
+}
+
+.infinity-container--md {
+  --infinity-container-max-width: 768px;
+}
+
+.infinity-container--lg {
+  --infinity-container-max-width: 1024px;
+}
+
+.infinity-container--xl {
+  --infinity-container-max-width: 1200px;
+}
+
+.infinity-container--2xl {
+  --infinity-container-max-width: 1400px;
+}
+
+.infinity-container--fluid {
+  max-width: none;
+}
+
+.infinity-container--padded {
+  padding-right: var(--container-padding);
+  padding-left: var(--container-padding);
+}
+
+@media (max-width: 767px) {
+  .infinity-container {
+    --container-padding: 16px;
+  }
+}
+
+@media (max-width: 479px) {
+  .infinity-container {
+    --container-padding: 12px;
+  }
+}

@@ -1,0 +1,198 @@
+
+.infinity-tabs {
+  display: flex;
+  min-width: 0;
+  color: var(--ds-text);
+}
+
+.infinity-tabs--horizontal {
+  flex-direction: column;
+}
+
+.infinity-tabs--vertical {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+/* Tab list */
+
+.infinity-tabs__list {
+  display: flex;
+  min-width: 0;
+  gap: 4px;
+}
+
+.infinity-tabs--horizontal .infinity-tabs__list {
+  flex-direction: row;
+}
+
+.infinity-tabs--vertical .infinity-tabs__list {
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* Trigger */
+
+.infinity-tabs__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  color: var(--ds-text-secondary);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.infinity-tabs__trigger:hover:not(:disabled) {
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
+}
+
+.infinity-tabs__trigger:focus-visible {
+  outline: 2px solid var(--ds-primary);
+  outline-offset: 2px;
+}
+
+.infinity-tabs__trigger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.infinity-tabs__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Underline variant */
+
+.infinity-tabs--underline.infinity-tabs--horizontal .infinity-tabs__list {
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.infinity-tabs--underline.infinity-tabs--vertical .infinity-tabs__list {
+  border-right: 1px solid var(--ds-border);
+}
+
+.infinity-tabs--underline .infinity-tabs__trigger {
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.infinity-tabs--underline.infinity-tabs--vertical .infinity-tabs__trigger {
+  border-bottom: 0;
+  border-right: 2px solid transparent;
+  margin-bottom: 0;
+  margin-right: -1px;
+  justify-content: flex-start;
+}
+
+.infinity-tabs--underline .infinity-tabs__trigger--active {
+  border-color: var(--ds-primary);
+  color: var(--ds-primary);
+}
+
+/* Pills variant */
+
+.infinity-tabs--pills .infinity-tabs__trigger--active {
+  background: var(--ds-primary);
+  color: white;
+}
+
+/* Default variant */
+
+.infinity-tabs--default .infinity-tabs__trigger--active {
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
+}
+
+/* Semantic colors */
+
+.infinity-tabs--info.infinity-tabs--underline .infinity-tabs__trigger--active {
+  color: var(--ds-primary);
+  border-color: var(--ds-primary);
+}
+
+.infinity-tabs--success.infinity-tabs--underline .infinity-tabs__trigger--active {
+  color: var(--ds-success);
+  border-color: var(--ds-success);
+}
+
+.infinity-tabs--danger.infinity-tabs--underline .infinity-tabs__trigger--active {
+  color: var(--ds-danger);
+  border-color: var(--ds-danger);
+}
+
+.infinity-tabs--info.infinity-tabs--pills .infinity-tabs__trigger--active {
+  background: var(--ds-primary);
+}
+
+.infinity-tabs--success.infinity-tabs--pills .infinity-tabs__trigger--active {
+  background: var(--ds-success);
+}
+
+.infinity-tabs--danger.infinity-tabs--pills .infinity-tabs__trigger--active {
+  background: var(--ds-danger);
+}
+
+.infinity-tabs--info.infinity-tabs--default .infinity-tabs__trigger--active {
+  color: var(--ds-primary);
+}
+
+.infinity-tabs--success.infinity-tabs--default .infinity-tabs__trigger--active {
+  color: var(--ds-success);
+}
+
+.infinity-tabs--danger.infinity-tabs--default .infinity-tabs__trigger--active {
+  color: var(--ds-danger);
+}
+
+/* Panel */
+
+.infinity-tabs__panel {
+  min-width: 0;
+  padding: 20px 4px;
+  color: var(--ds-text);
+}
+
+.infinity-tabs__panel:focus-visible {
+  outline: 2px solid var(--ds-primary);
+  outline-offset: 2px;
+  border-radius: var(--ds-radius-sm);
+}
+
+/* Vertical layout */
+
+.infinity-tabs--vertical .infinity-tabs__panel {
+  flex: 1;
+  padding: 4px 20px;
+}
+
+/* Full width */
+
+.infinity-tabs--full-width .infinity-tabs__list {
+  width: 100%;
+}
+
+.infinity-tabs--full-width .infinity-tabs__trigger {
+  flex: 1;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-tabs__trigger {
+    transition: none;
+  }
+}

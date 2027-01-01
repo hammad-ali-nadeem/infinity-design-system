@@ -1,0 +1,194 @@
+
+.infinity-dashboard-toolbar {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  color: var(--infinity-text, #1f2937);
+  font-family: inherit;
+  background: var(--infinity-surface, #ffffff);
+}
+
+.infinity-dashboard-toolbar__main,
+.infinity-dashboard-toolbar__secondary {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.infinity-dashboard-toolbar__main {
+  justify-content: space-between;
+}
+
+.infinity-dashboard-toolbar__start,
+.infinity-dashboard-toolbar__center,
+.infinity-dashboard-toolbar__end,
+.infinity-dashboard-toolbar__search,
+.infinity-dashboard-toolbar__filters,
+.infinity-dashboard-toolbar__actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.infinity-dashboard-toolbar__start {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+}
+
+.infinity-dashboard-toolbar__center {
+  flex: 0 1 auto;
+  justify-content: center;
+}
+
+.infinity-dashboard-toolbar__end {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+.infinity-dashboard-toolbar__secondary {
+  justify-content: space-between;
+}
+
+.infinity-dashboard-toolbar__search {
+  flex: 1 1 220px;
+  max-width: 420px;
+}
+
+.infinity-dashboard-toolbar__filters {
+  flex: 0 1 auto;
+}
+
+.infinity-dashboard-toolbar__actions {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.infinity-dashboard-toolbar--bordered {
+  padding: 14px 16px;
+  border: 1px solid var(--infinity-border, #e5e7eb);
+  border-radius: var(--infinity-radius-md, 8px);
+}
+
+.infinity-dashboard-toolbar--separator
+  .infinity-dashboard-toolbar__secondary {
+  padding-top: 12px;
+  border-top: 1px solid var(--infinity-border, #e5e7eb);
+}
+
+.infinity-dashboard-toolbar--sticky {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+}
+
+.infinity-dashboard-toolbar--sticky.infinity-dashboard-toolbar--bordered {
+  box-shadow: var(--infinity-shadow-sm, 0 1px 3px rgb(0 0 0 / 8%));
+}
+
+.infinity-dashboard-toolbar--sm {
+  gap: 8px;
+  font-size: 12px;
+}
+
+.infinity-dashboard-toolbar--sm.infinity-dashboard-toolbar--bordered {
+  padding: 9px 12px;
+}
+
+.infinity-dashboard-toolbar--sm .infinity-dashboard-toolbar__main,
+.infinity-dashboard-toolbar--sm .infinity-dashboard-toolbar__secondary {
+  gap: 8px;
+}
+
+.infinity-dashboard-toolbar--lg {
+  gap: 16px;
+  font-size: 14px;
+}
+
+.infinity-dashboard-toolbar--lg.infinity-dashboard-toolbar--bordered {
+  padding: 18px 20px;
+}
+
+.infinity-dashboard-toolbar--lg .infinity-dashboard-toolbar__main,
+.infinity-dashboard-toolbar--lg .infinity-dashboard-toolbar__secondary {
+  gap: 16px;
+}
+
+.infinity-dashboard-toolbar--wrap .infinity-dashboard-toolbar__main,
+.infinity-dashboard-toolbar--wrap .infinity-dashboard-toolbar__secondary {
+  flex-wrap: wrap;
+}
+
+.infinity-dashboard-toolbar--wrap .infinity-dashboard-toolbar__search {
+  min-width: min(220px, 100%);
+}
+
+.infinity-dashboard-toolbar:not(.infinity-dashboard-toolbar--wrap)
+  .infinity-dashboard-toolbar__main,
+.infinity-dashboard-toolbar:not(.infinity-dashboard-toolbar--wrap)
+  .infinity-dashboard-toolbar__secondary {
+  flex-wrap: nowrap;
+}
+
+.infinity-dashboard-toolbar:not(.infinity-dashboard-toolbar--wrap)
+  .infinity-dashboard-toolbar__start,
+.infinity-dashboard-toolbar:not(.infinity-dashboard-toolbar--wrap)
+  .infinity-dashboard-toolbar__center,
+.infinity-dashboard-toolbar:not(.infinity-dashboard-toolbar--wrap)
+  .infinity-dashboard-toolbar__end,
+.infinity-dashboard-toolbar:not(.infinity-dashboard-toolbar--wrap)
+  .infinity-dashboard-toolbar__search,
+.infinity-dashboard-toolbar:not(.infinity-dashboard-toolbar--wrap)
+  .infinity-dashboard-toolbar__filters,
+.infinity-dashboard-toolbar:not(.infinity-dashboard-toolbar--wrap)
+  .infinity-dashboard-toolbar__actions {
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .infinity-dashboard-toolbar--wrap
+    .infinity-dashboard-toolbar__main {
+    align-items: flex-start;
+  }
+
+  .infinity-dashboard-toolbar--wrap
+    .infinity-dashboard-toolbar__start,
+  .infinity-dashboard-toolbar--wrap
+    .infinity-dashboard-toolbar__center,
+  .infinity-dashboard-toolbar--wrap
+    .infinity-dashboard-toolbar__end {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+
+  .infinity-dashboard-toolbar--wrap
+    .infinity-dashboard-toolbar__secondary {
+    align-items: stretch;
+  }
+
+  .infinity-dashboard-toolbar--wrap
+    .infinity-dashboard-toolbar__search {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .infinity-dashboard-toolbar--wrap
+    .infinity-dashboard-toolbar__filters {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+  }
+
+  .infinity-dashboard-toolbar--wrap
+    .infinity-dashboard-toolbar__actions {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+}

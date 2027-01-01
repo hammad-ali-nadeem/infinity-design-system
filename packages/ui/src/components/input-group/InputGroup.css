@@ -1,0 +1,114 @@
+
+.ds-input-group {
+  display: flex;
+  align-items: stretch;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ds-color-text, #111827);
+  border: 1px solid var(--ds-color-border, #d1d5db);
+  border-radius: var(--ds-radius-md, 6px);
+  background: var(--ds-color-surface, #ffffff);
+  overflow: hidden;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.ds-input-group .infinity-input{border-radius:0px}
+.ds-input-group--full-width {
+  width: 100%;
+}
+
+.ds-input-group[data-size="sm"] {
+  min-height: 32px;
+  font-size: 12px;
+}
+
+.ds-input-group[data-size="md"] {
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.ds-input-group[data-size="lg"] {
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.ds-input-group:focus-within {
+  border-color: var(--ds-color-primary, #2563eb);
+  box-shadow: 0 0 0 3px var(--ds-color-primary-subtle, rgb(37 99 235 / 12%));
+}
+
+.ds-input-group[data-invalid="true"] {
+  border-color: var(--ds-color-danger, #dc2626);
+}
+
+.ds-input-group[data-invalid="true"]:focus-within {
+  box-shadow: 0 0 0 3px var(--ds-color-danger-subtle, rgb(220 38 38 / 12%));
+}
+
+.ds-input-group[data-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: var(--ds-color-surface-disabled, #f3f4f6);
+}
+
+.ds-input-group__addon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 6px;
+  padding: 0 12px;
+  color: var(--ds-color-text-secondary, #6b7280);
+  background: var(--ds-color-surface-subtle, #f9fafb);
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.ds-input-group__addon--start {
+  border-right: 1px solid var(--ds-color-border, #d1d5db);
+}
+
+.ds-input-group__addon--end {
+  border-left: 1px solid var(--ds-color-border, #d1d5db);
+}
+
+.ds-input-group__control {
+  display: flex;
+  flex: 1 1 0;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.ds-input-group__control > * {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.ds-input-group__control input,
+.ds-input-group__control select,
+.ds-input-group__control textarea {
+  min-width: 0;
+}
+
+.ds-input-group__control > *:focus-within {
+  z-index: 1;
+}
+
+.ds-input-group[data-size="sm"] .ds-input-group__addon {
+  padding-right: 9px;
+  padding-left: 9px;
+}
+
+.ds-input-group[data-size="lg"] .ds-input-group__addon {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-input-group {
+    transition: none;
+  }
+}

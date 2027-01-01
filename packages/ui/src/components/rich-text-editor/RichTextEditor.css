@@ -1,0 +1,277 @@
+
+.infinity-rich-text-editor {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--infinity-text, #1f2937);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.infinity-rich-text-editor__label {
+  display: block;
+  color: var(--infinity-text, #1f2937);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.infinity-rich-text-editor__frame {
+  overflow: hidden;
+  width: 100%;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: var(--infinity-radius-md, 8px);
+  background: var(--infinity-surface, #ffffff);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.infinity-rich-text-editor__frame:focus-within {
+  border-color: var(--infinity-primary, #4f46e5);
+  box-shadow: 0 0 0 3px
+    var(--infinity-focus-ring, rgba(79, 70, 229, 0.14));
+}
+
+.infinity-rich-text-editor__toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 8px;
+  border-bottom: 1px solid var(--infinity-border, #e5e7eb);
+  background: var(--infinity-surface-secondary, #f9fafb);
+}
+
+.infinity-rich-text-editor__toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.infinity-rich-text-editor__toolbar-button {
+  display: inline-flex;
+  min-width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--infinity-radius-sm, 5px);
+  background: transparent;
+  color: var(--infinity-text, #374151);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.infinity-rich-text-editor__toolbar-button:hover:not(:disabled) {
+  border-color: var(--infinity-border, #e5e7eb);
+  background: var(--infinity-surface-hover, #f3f4f6);
+}
+
+.infinity-rich-text-editor__toolbar-button.is-active {
+  border-color: var(--infinity-primary-border, #c7d2fe);
+  background: var(--infinity-primary-light, #eef2ff);
+  color: var(--infinity-primary, #4338ca);
+}
+
+.infinity-rich-text-editor__toolbar-button:focus-visible {
+  outline: 2px solid var(--infinity-primary, #4f46e5);
+  outline-offset: 2px;
+}
+
+.infinity-rich-text-editor__toolbar-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.infinity-rich-text-editor__separator {
+  width: 1px;
+  height: 22px;
+  margin: 0 3px;
+  background: var(--infinity-border, #d1d5db);
+}
+
+.infinity-rich-text-editor__underline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.infinity-rich-text-editor__strike {
+  text-decoration: line-through;
+}
+
+.infinity-rich-text-editor__link-symbol {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.infinity-rich-text-editor__unlink-symbol {
+  font-size: 17px;
+  text-decoration: line-through;
+}
+
+.infinity-rich-text-editor__content-wrapper {
+  position: relative;
+  overflow-y: auto;
+  padding: 14px 16px;
+  box-sizing: border-box;
+}
+
+.infinity-rich-text-editor__content-wrapper .tiptap {
+  min-height: inherit;
+  outline: none;
+  color: var(--infinity-text, #1f2937);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.infinity-rich-text-editor__content-wrapper .tiptap > *:first-child {
+  margin-top: 0;
+}
+
+.infinity-rich-text-editor__content-wrapper .tiptap > *:last-child {
+  margin-bottom: 0;
+}
+
+.infinity-rich-text-editor__content-wrapper .tiptap p {
+  margin: 0 0 12px;
+}
+
+.infinity-rich-text-editor__content-wrapper .tiptap h1,
+.infinity-rich-text-editor__content-wrapper .tiptap h2,
+.infinity-rich-text-editor__content-wrapper .tiptap h3 {
+  margin: 18px 0 10px;
+  color: var(--infinity-heading, #111827);
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.infinity-rich-text-editor__content-wrapper .tiptap h1 {
+  font-size: 1.8em;
+}
+
+.infinity-rich-text-editor__content-wrapper .tiptap h2 {
+  font-size: 1.5em;
+}
+
+.infinity-rich-text-editor__content-wrapper .tiptap h3 {
+  font-size: 1.25em;
+}
+
+.infinity-rich-text-editor__content-wrapper .tiptap ul,
+.infinity-rich-text-editor__content-wrapper .tiptap ol {
+  margin: 10px 0 14px;
+  padding-left: 26px;
+}
+
+.infinity-rich-text-editor__content-wrapper .tiptap li {
+  margin: 4px 0;
+}
+
+.infinity-rich-text-editor__content-wrapper .tiptap blockquote {
+  margin: 14px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--infinity-primary, #4f46e5);
+  background: var(--infinity-surface-secondary, #f9fafb);
+  color: var(--infinity-text-secondary, #4b5563);
+}
+
+.infinity-rich-text-editor__content-wrapper .tiptap blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.infinity-rich-text-editor__content-wrapper .tiptap a {
+  color: var(--infinity-primary, #4f46e5);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.infinity-rich-text-editor__content-wrapper .tiptap hr {
+  margin: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--infinity-border, #d1d5db);
+}
+
+.infinity-rich-text-editor__placeholder {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 1;
+  color: var(--infinity-text-muted, #9ca3af);
+  font-size: 14px;
+  line-height: 1.65;
+  pointer-events: none;
+}
+
+.infinity-rich-text-editor__helper {
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.infinity-rich-text-editor__error {
+  color: var(--infinity-danger, #dc2626);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.infinity-rich-text-editor.has-error .infinity-rich-text-editor__frame {
+  border-color: var(--infinity-danger, #dc2626);
+}
+
+.infinity-rich-text-editor.has-error
+  .infinity-rich-text-editor__frame:focus-within {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.infinity-rich-text-editor.is-disabled {
+  opacity: 0.6;
+}
+
+.infinity-rich-text-editor.is-disabled .infinity-rich-text-editor__frame {
+  background: var(--infinity-surface-disabled, #f3f4f6);
+  cursor: not-allowed;
+}
+
+.infinity-rich-text-editor.is-read-only
+  .infinity-rich-text-editor__frame {
+  background: var(--infinity-surface-secondary, #f9fafb);
+}
+
+@media (max-width: 600px) {
+  .infinity-rich-text-editor__toolbar {
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .infinity-rich-text-editor__toolbar-button {
+    min-width: 29px;
+    height: 30px;
+    padding: 0 6px;
+  }
+
+  .infinity-rich-text-editor__separator {
+    margin: 0 2px;
+  }
+
+  .infinity-rich-text-editor__content-wrapper {
+    padding: 12px;
+  }
+
+  .infinity-rich-text-editor__placeholder {
+    top: 12px;
+    left: 12px;
+  }
+}

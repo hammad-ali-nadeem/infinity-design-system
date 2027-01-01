@@ -1,0 +1,111 @@
+.infinity-scroll-area {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+/* Scroll directions */
+
+.infinity-scroll-area--vertical {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.infinity-scroll-area--horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.infinity-scroll-area--both {
+  overflow: auto;
+}
+
+/* Default scrollbar */
+
+.infinity-scroll-area--scrollbar-auto {
+  scrollbar-width: auto;
+}
+
+/* Thin scrollbar */
+
+.infinity-scroll-area--scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--ds-color-scrollbar-thumb, #aab3c0)
+    var(--ds-color-scrollbar-track, transparent);
+}
+
+.infinity-scroll-area--scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.infinity-scroll-area--scrollbar-thin::-webkit-scrollbar-track {
+  background: var(--ds-color-scrollbar-track, transparent);
+}
+
+.infinity-scroll-area--scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--ds-color-scrollbar-thumb, #aab3c0);
+  border-radius: 999px;
+}
+
+.infinity-scroll-area--scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--ds-color-scrollbar-thumb-hover, #7d8998);
+}
+
+/* Hidden scrollbar */
+
+.infinity-scroll-area--scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.infinity-scroll-area--scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Custom scrollbar */
+
+.infinity-scroll-area--scrollbar-custom {
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--ds-color-scrollbar-thumb, #aab3c0)
+    var(--ds-color-scrollbar-track, #f1f3f5);
+}
+
+.infinity-scroll-area--scrollbar-custom::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.infinity-scroll-area--scrollbar-custom::-webkit-scrollbar-track {
+  background: var(--ds-color-scrollbar-track, #f1f3f5);
+  border-radius: 999px;
+}
+
+.infinity-scroll-area--scrollbar-custom::-webkit-scrollbar-thumb {
+  background: var(--ds-color-scrollbar-thumb, #aab3c0);
+  border: 2px solid var(--ds-color-scrollbar-track, #f1f3f5);
+  border-radius: 999px;
+}
+
+.infinity-scroll-area--scrollbar-custom::-webkit-scrollbar-thumb:hover {
+  background: var(--ds-color-scrollbar-thumb-hover, #7d8998);
+}
+
+.infinity-scroll-area--scrollbar-custom::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-scroll-area {
+    scroll-behavior: auto !important;
+  }
+}

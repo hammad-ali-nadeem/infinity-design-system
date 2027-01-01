@@ -1,0 +1,56 @@
+
+.ds-validation-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.ds-validation-message[data-size="sm"] {
+  font-size: 12px;
+}
+
+.ds-validation-message[data-size="md"] {
+  font-size: 13px;
+}
+
+.ds-validation-message[data-size="lg"] {
+  font-size: 14px;
+}
+
+.ds-validation-message[data-variant="error"] {
+  color: var(--ds-color-danger, #dc2626);
+}
+
+.ds-validation-message[data-variant="success"] {
+  color: var(--ds-color-success, #16a34a);
+}
+
+.ds-validation-message[data-variant="warning"] {
+  color: var(--ds-color-warning, #d97706);
+}
+
+.ds-validation-message[data-variant="info"] {
+  color: var(--ds-color-info, #2563eb);
+}
+
+.ds-validation-message__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: inherit;
+}
+
+.ds-validation-message__icon svg {
+  width: 1em;
+  height: 1em;
+}
+
+.ds-validation-message__content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

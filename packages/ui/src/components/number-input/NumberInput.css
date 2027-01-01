@@ -1,0 +1,50 @@
+
+.ds-number-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.ds-number-input__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 4px;
+}
+
+.ds-number-input__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: var(--ds-color-text-secondary, #6b7280);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.ds-number-input__button:hover:not(:disabled) {
+  color: var(--ds-color-text, #111827);
+  background: var(--ds-color-surface-subtle, #f3f4f6);
+}
+
+.ds-number-input__button:focus-visible {
+  outline: 2px solid var(--ds-color-primary, #2563eb);
+  outline-offset: 1px;
+}
+
+.ds-number-input__button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-number-input__button {
+    transition: none;
+  }
+}

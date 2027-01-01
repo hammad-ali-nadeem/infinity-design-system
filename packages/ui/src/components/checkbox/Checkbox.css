@@ -1,0 +1,184 @@
+
+.infinity-checkbox {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ds-text);
+  font-family: var(--ds-font-family, inherit);
+}
+
+.infinity-checkbox--full-width {
+  display: flex;
+  width: 100%;
+}
+
+.infinity-checkbox__label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: fit-content;
+  cursor: pointer;
+  user-select: none;
+}
+
+.infinity-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+/* Checkbox square */
+.infinity-checkbox__control {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm, 4px);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+/* Checkmark and indeterminate icon */
+.infinity-checkbox__check-icon,
+.infinity-checkbox__indeterminate-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  color:#fff;
+}
+
+/* Checked state */
+.infinity-checkbox__input:checked + .infinity-checkbox__control {
+  background: var(--ds-primary);
+  border-color: var(--ds-primary);
+}
+
+.infinity-checkbox__input:checked
+  + .infinity-checkbox__control
+  .infinity-checkbox__check-icon {
+  opacity: 1;
+}
+
+/* Indeterminate state */
+.infinity-checkbox__input:indeterminate
+  + .infinity-checkbox__control {
+  background: var(--ds-primary);
+  border-color: var(--ds-primary);
+}
+
+.infinity-checkbox__input:indeterminate
+  + .infinity-checkbox__control
+  .infinity-checkbox__indeterminate-icon {
+  opacity: 1;
+}
+
+/* Keyboard focus */
+.infinity-checkbox__input:focus-visible + .infinity-checkbox__control {
+  outline: 2px solid var(--ds-primary);
+  outline-offset: 2px;
+}
+
+/* Label content */
+.infinity-checkbox__content {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.infinity-checkbox__text {
+  color: var(--ds-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.infinity-checkbox__description {
+  color: var(--ds-text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* Error message */
+.infinity-checkbox__error-message {
+  margin-left: 28px;
+  color: var(--ds-danger);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* Small size */
+.infinity-checkbox--sm .infinity-checkbox__control {
+  width: 16px;
+  height: 16px;
+}
+
+.infinity-checkbox--sm .infinity-checkbox__check-icon,
+.infinity-checkbox--sm .infinity-checkbox__indeterminate-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.infinity-checkbox--sm .infinity-checkbox__text {
+  font-size: 13px;
+}
+
+/* Large size */
+.infinity-checkbox--lg .infinity-checkbox__control {
+  width: 22px;
+  height: 22px;
+}
+
+.infinity-checkbox--lg .infinity-checkbox__check-icon,
+.infinity-checkbox--lg .infinity-checkbox__indeterminate-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.infinity-checkbox--lg .infinity-checkbox__text {
+  font-size: 15px;
+}
+
+/* Error state */
+.infinity-checkbox--error .infinity-checkbox__control {
+  border-color: var(--ds-danger);
+}
+
+/* Disabled state */
+.infinity-checkbox--disabled .infinity-checkbox__label {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.infinity-checkbox--disabled .infinity-checkbox__control {
+  background: var(--ds-surface-raised);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .infinity-checkbox__control {
+    transition: none;
+  }
+}

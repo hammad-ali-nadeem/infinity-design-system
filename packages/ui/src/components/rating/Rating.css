@@ -1,0 +1,122 @@
+
+.infinity-rating {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--infinity-text, #1f2937);
+  font-family: inherit;
+}
+
+.infinity-rating__label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.infinity-rating__description,
+.infinity-rating__helper {
+  margin: 0;
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.infinity-rating__content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.infinity-rating__stars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.infinity-rating__star {
+  position: relative;
+  display: inline-flex;
+  width: 30px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.infinity-rating__star:hover:not(:disabled) {
+  transform: scale(1.12);
+}
+
+.infinity-rating__star:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--infinity-primary, #2563eb);
+  outline-offset: 2px;
+}
+
+.infinity-rating__star-background {
+  color: var(--infinity-border-strong, #d1d5db);
+}
+
+.infinity-rating__star-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  overflow: hidden;
+  color: var(--rating-color, #f59e0b);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.infinity-rating__value {
+  color: var(--infinity-text, #1f2937);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.infinity-rating__value span {
+  color: var(--infinity-text-muted, #9ca3af);
+  font-weight: 400;
+}
+
+.infinity-rating--sm .infinity-rating__star {
+  width: 22px;
+  height: 24px;
+  font-size: 20px;
+}
+
+.infinity-rating--md .infinity-rating__star {
+  width: 30px;
+  height: 32px;
+  font-size: 27px;
+}
+
+.infinity-rating--lg .infinity-rating__star {
+  width: 38px;
+  height: 40px;
+  font-size: 35px;
+}
+
+.infinity-rating--disabled {
+  opacity: 0.5;
+}
+
+.infinity-rating--disabled .infinity-rating__star,
+.infinity-rating--readonly .infinity-rating__star {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-rating__star {
+    transition: none;
+  }
+}

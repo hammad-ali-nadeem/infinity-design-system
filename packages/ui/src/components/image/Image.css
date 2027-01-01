@@ -1,0 +1,104 @@
+
+.infinity-image {
+  --image-radius: var(--infinity-image-radius, 8px);
+
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--image-radius);
+  background: var(--infinity-surface-subtle, #f3f4f6);
+}
+
+.infinity-image__element {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.infinity-image__element--loaded {
+  opacity: 1;
+}
+
+.infinity-image__element--cover {
+  object-fit: cover;
+}
+
+.infinity-image__element--contain {
+  object-fit: contain;
+}
+
+.infinity-image__element--fill {
+  object-fit: fill;
+}
+
+.infinity-image__element--none {
+  object-fit: none;
+}
+
+.infinity-image__element--scale-down {
+  object-fit: scale-down;
+}
+
+.infinity-image__placeholder,
+.infinity-image__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+}
+
+.infinity-image__placeholder {
+  overflow: hidden;
+  background: var(--infinity-surface-subtle, #f3f4f6);
+}
+
+.infinity-image__skeleton {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgb(255 255 255 / 45%) 40%,
+    transparent 60%
+  );
+  background-size: 200% 100%;
+  animation: infinity-image-shimmer 1.4s ease-in-out infinite;
+}
+
+.infinity-image__fallback {
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 13px;
+  text-align: center;
+}
+
+.infinity-image__fallback-icon {
+  width: 32px;
+  height: 32px;
+}
+
+@keyframes infinity-image-shimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-image__element {
+    transition: none;
+  }
+
+  .infinity-image__skeleton {
+    animation: none;
+  }
+}

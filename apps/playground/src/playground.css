@@ -2,10 +2,71 @@
   box-sizing: border-box;
 }
 
+/* =========================================
+   Infinity Solution - Typography
+========================================= */
+
+:root {
+  --infinity-font-sans:
+    var(--ds-font-family-sans, "Geist", sans-serif);
+
+  --infinity-font-mono:
+    var(--ds-font-family-mono, "Geist Mono", monospace);
+
+  --infinity-font-weight-regular: 400;
+  --infinity-font-weight-medium: 500;
+  --infinity-font-weight-semibold: 600;
+  --infinity-font-weight-bold: 700;
+
+  --infinity-line-height-tight: 1.25;
+  --infinity-line-height-normal: 1.5;
+  --infinity-line-height-relaxed: 1.65;
+}
+
+/* Global font */
+
+html,
 body {
-  margin: 0;
-  font-family: var(--ds-font-family-sans);
-  background: var(--ds-background);
+  font-family: var(--infinity-font-sans);
+  font-weight: var(--infinity-font-weight-regular);
+  font-optical-sizing: auto;
+}
+
+/* Form controls inherit the design system font */
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* Headings */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--infinity-font-sans);
+  line-height: var(--infinity-line-height-tight);
+}
+
+/* Paragraphs and general content */
+
+p {
+  font-family: var(--infinity-font-sans);
+  line-height: var(--infinity-line-height-normal);
+}
+
+/* Code and technical content */
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--infinity-font-mono);
 }
 
 .playground {
@@ -108,7 +169,9 @@ body {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
-
+.demo-grid.full-width{
+   grid-template-columns: repeat(1, minmax(0, 1fr));
+}
 .demo-value {
   color: var(--ds-text-secondary);
   font-size: var(--ds-font-size-xs);
@@ -124,4 +187,40 @@ body {
   .demo-grid {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* Checkbox playground layout */
+
+.checkbox-demo-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.checkbox-demo-group--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 24px;
+  row-gap: 16px;
+}
+
+.checkbox-demo-group .demo-value {
+  margin: 0;
+  padding-top: 2px;
+}
+
+.checkbox-demo-group .infinity-checkbox {
+  max-width: 100%;
+}
+
+.checkbox-demo-group .infinity-checkbox__label {
+  align-items: flex-start;
+}
+
+.checkbox-demo-group .infinity-checkbox__content {
+  gap: 4px;
 }

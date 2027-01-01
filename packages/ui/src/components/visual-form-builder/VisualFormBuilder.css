@@ -1,0 +1,552 @@
+
+.infinity-visual-form-builder {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--infinity-border, #e5e7eb);
+  border-radius: var(--infinity-radius-lg, 10px);
+  background: var(--infinity-surface, #ffffff);
+  color: var(--infinity-text, #1f2937);
+  font-family: inherit;
+}
+
+.infinity-visual-form-builder button,
+.infinity-visual-form-builder input,
+.infinity-visual-form-builder textarea {
+  font-family: inherit;
+}
+
+.infinity-visual-form-builder button:focus-visible,
+.infinity-visual-form-builder input:focus-visible,
+.infinity-visual-form-builder textarea:focus-visible {
+  outline: 2px solid var(--infinity-primary, #4f46e5);
+  outline-offset: 2px;
+}
+
+.infinity-visual-form-builder__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px;
+  border-bottom: 1px solid var(--infinity-border, #e5e7eb);
+}
+
+.infinity-visual-form-builder__header h3 {
+  margin: 0;
+  color: var(--infinity-heading, #111827);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.infinity-visual-form-builder__header p {
+  margin: 4px 0 0;
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 12px;
+}
+
+.infinity-visual-form-builder__export-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  border: 1px solid var(--infinity-primary, #4f46e5);
+  border-radius: var(--infinity-radius-md, 7px);
+  background: var(--infinity-primary, #4f46e5);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.infinity-visual-form-builder__export-button:hover {
+  background: var(--infinity-primary-hover, #4338ca);
+}
+
+.infinity-visual-form-builder__tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 12px 0;
+  border-bottom: 1px solid var(--infinity-border, #e5e7eb);
+}
+
+.infinity-visual-form-builder__tabs button {
+  position: relative;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.infinity-visual-form-builder__tabs button.is-active {
+  color: var(--infinity-primary, #4f46e5);
+  font-weight: 650;
+}
+
+.infinity-visual-form-builder__tabs button.is-active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--infinity-primary, #4f46e5);
+  content: "";
+}
+
+.infinity-visual-form-builder__workspace {
+  display: grid;
+  min-height: 520px;
+  grid-template-columns: 190px minmax(220px, 1fr) 260px;
+}
+
+.infinity-visual-form-builder__sidebar,
+.infinity-visual-form-builder__properties {
+  min-width: 0;
+  padding: 14px;
+  background: var(--infinity-surface-secondary, #f9fafb);
+}
+
+.infinity-visual-form-builder__sidebar {
+  border-right: 1px solid var(--infinity-border, #e5e7eb);
+}
+
+.infinity-visual-form-builder__properties {
+  border-left: 1px solid var(--infinity-border, #e5e7eb);
+}
+
+.infinity-visual-form-builder__panel-heading {
+  margin-bottom: 12px;
+  color: var(--infinity-heading, #111827);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.infinity-visual-form-builder__field-types {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.infinity-visual-form-builder__field-types button {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--infinity-radius-sm, 5px);
+  background: transparent;
+  color: var(--infinity-text, #374151);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.infinity-visual-form-builder__field-types button:hover {
+  border-color: var(--infinity-border, #e5e7eb);
+  background: var(--infinity-surface, #ffffff);
+}
+
+.infinity-visual-form-builder__add-icon {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: 5px;
+  color: var(--infinity-primary, #4f46e5);
+  font-size: 17px;
+}
+
+.infinity-visual-form-builder__canvas {
+  min-width: 0;
+  padding: 16px;
+  background: var(--infinity-surface, #ffffff);
+}
+
+.infinity-visual-form-builder__canvas-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.infinity-visual-form-builder__canvas-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.infinity-visual-form-builder__canvas-heading strong {
+  font-size: 13px;
+}
+
+.infinity-visual-form-builder__canvas-heading span {
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 11px;
+}
+
+.infinity-visual-form-builder__canvas-heading > div span {
+  padding: 3px 7px;
+  border-radius: 20px;
+  background: var(--infinity-surface-secondary, #f3f4f6);
+}
+
+.infinity-visual-form-builder__field-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.infinity-visual-form-builder__field-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px;
+  border: 1px solid var(--infinity-border, #e5e7eb);
+  border-radius: var(--infinity-radius-md, 7px);
+  background: var(--infinity-surface, #ffffff);
+  cursor: grab;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.infinity-visual-form-builder__field-card:hover {
+  border-color: var(--infinity-primary-border, #a5b4fc);
+}
+
+.infinity-visual-form-builder__field-card.is-selected {
+  border-color: var(--infinity-primary, #4f46e5);
+  background: var(--infinity-primary-light, #eef2ff);
+}
+
+.infinity-visual-form-builder__field-card.is-dragging {
+  opacity: 0.4;
+}
+
+.infinity-visual-form-builder__field-select {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.infinity-visual-form-builder__drag-handle {
+  color: var(--infinity-text-muted, #9ca3af);
+  font-size: 19px;
+  cursor: grab;
+}
+
+.infinity-visual-form-builder__field-card-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.infinity-visual-form-builder__field-card-content strong {
+  overflow: hidden;
+  color: var(--infinity-text, #1f2937);
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.infinity-visual-form-builder__field-card-content small {
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 10px;
+}
+
+.infinity-visual-form-builder__field-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.infinity-visual-form-builder__field-actions button {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--infinity-text-secondary, #6b7280);
+  cursor: pointer;
+}
+
+.infinity-visual-form-builder__field-actions button:hover:not(:disabled) {
+  background: var(--infinity-surface-secondary, #f3f4f6);
+  color: var(--infinity-primary, #4f46e5);
+}
+
+.infinity-visual-form-builder__field-actions button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.infinity-visual-form-builder__empty-canvas {
+  display: flex;
+  min-height: 300px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px dashed var(--infinity-border-strong, #cbd5e1);
+  border-radius: var(--infinity-radius-md, 7px);
+  color: var(--infinity-text-secondary, #6b7280);
+  text-align: center;
+}
+
+.infinity-visual-form-builder__empty-canvas strong {
+  color: var(--infinity-text, #374151);
+  font-size: 13px;
+}
+
+.infinity-visual-form-builder__empty-canvas p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.infinity-visual-form-builder__empty-icon {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--infinity-primary-light, #eef2ff);
+  color: var(--infinity-primary, #4f46e5);
+  font-size: 25px;
+}
+
+.infinity-visual-form-builder__settings {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.infinity-visual-form-builder__settings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+  color: var(--infinity-heading, #111827);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.infinity-visual-form-builder__type-tag {
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: var(--infinity-primary-light, #eef2ff);
+  color: var(--infinity-primary, #4338ca);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.infinity-visual-form-builder__setting {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--infinity-text, #374151);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.infinity-visual-form-builder__setting input,
+.infinity-visual-form-builder__setting textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 8px 9px;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: 5px;
+  outline: none;
+  background: var(--infinity-surface, #ffffff);
+  color: var(--infinity-text, #1f2937);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.infinity-visual-form-builder__setting input:focus,
+.infinity-visual-form-builder__setting textarea:focus {
+  border-color: var(--infinity-primary, #4f46e5);
+}
+
+.infinity-visual-form-builder__setting textarea {
+  resize: vertical;
+}
+
+.infinity-visual-form-builder__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--infinity-text, #374151);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.infinity-visual-form-builder__toggle input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--infinity-primary, #4f46e5);
+}
+
+.infinity-visual-form-builder__settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 1px solid var(--infinity-border, #e5e7eb);
+}
+
+.infinity-visual-form-builder__secondary-button,
+.infinity-visual-form-builder__danger-button {
+  min-height: 32px;
+  padding: 6px 9px;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: 5px;
+  background: var(--infinity-surface, #ffffff);
+  color: var(--infinity-text, #374151);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.infinity-visual-form-builder__danger-button {
+  border-color: var(--infinity-danger-border, #fecaca);
+  color: var(--infinity-danger, #dc2626);
+}
+
+.infinity-visual-form-builder__empty-settings {
+  padding: 20px 8px;
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.infinity-visual-form-builder__preview,
+.infinity-visual-form-builder__schema {
+  padding: 20px;
+}
+
+.infinity-visual-form-builder__preview-heading,
+.infinity-visual-form-builder__schema-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.infinity-visual-form-builder__preview-heading strong,
+.infinity-visual-form-builder__schema-heading strong {
+  font-size: 14px;
+}
+
+.infinity-visual-form-builder__preview-heading span,
+.infinity-visual-form-builder__schema-heading span {
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 12px;
+}
+
+.infinity-visual-form-builder__schema pre {
+  overflow: auto;
+  max-height: 420px;
+  margin: 0 0 14px;
+  padding: 14px;
+  border: 1px solid var(--infinity-border, #e5e7eb);
+  border-radius: 7px;
+  background: var(--infinity-surface-secondary, #f9fafb);
+  color: var(--infinity-text, #374151);
+  font-family: var(--infinity-font-mono, monospace);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+@media (max-width: 1000px) {
+  .infinity-visual-form-builder__workspace {
+    grid-template-columns: 160px minmax(200px, 1fr);
+  }
+
+  .infinity-visual-form-builder__properties {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--infinity-border, #e5e7eb);
+    border-left: 0;
+  }
+
+  .infinity-visual-form-builder__settings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .infinity-visual-form-builder__settings-heading,
+  .infinity-visual-form-builder__settings-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .infinity-visual-form-builder__workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .infinity-visual-form-builder__sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--infinity-border, #e5e7eb);
+  }
+
+  .infinity-visual-form-builder__field-types {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .infinity-visual-form-builder__settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .infinity-visual-form-builder__settings-heading,
+  .infinity-visual-form-builder__settings-actions {
+    grid-column: auto;
+  }
+
+  .infinity-visual-form-builder__header {
+    align-items: flex-start;
+  }
+
+  .infinity-visual-form-builder__preview,
+  .infinity-visual-form-builder__schema {
+    padding: 14px;
+  }
+}

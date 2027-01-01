@@ -1,0 +1,15 @@
+
+.ds-confirmation-dialog__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .ds-confirmation-dialog__actions {
+    gap: 8px;
+  }
+}

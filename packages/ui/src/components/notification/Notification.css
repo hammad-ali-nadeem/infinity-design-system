@@ -1,0 +1,186 @@
+
+.infinity-notification {
+  --notification-background: var(--color-surface, #ffffff);
+  --notification-border: var(--color-border, #e5e7eb);
+  --notification-text: var(--color-text, #111827);
+  --notification-muted: var(--color-text-secondary, #6b7280);
+  --notification-accent: var(--color-primary, #4f46e5);
+
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  padding: 14px;
+  gap: 12px;
+  border: 1px solid var(--notification-border);
+  border-radius: 10px;
+  background: var(--notification-background);
+  color: var(--notification-text);
+}
+
+.infinity-notification--success {
+  --notification-accent: var(--color-success, #16a34a);
+}
+
+.infinity-notification--warning {
+  --notification-accent: var(--color-warning, #d97706);
+}
+
+.infinity-notification--danger {
+  --notification-accent: var(--color-danger, #dc2626);
+}
+
+.infinity-notification--info {
+  --notification-accent: var(--color-info, #2563eb);
+}
+
+.infinity-notification--unread {
+  background: var(--color-primary-subtle, #f5f7ff);
+  border-color: color-mix(
+    in srgb,
+    var(--notification-accent) 25%,
+    var(--notification-border)
+  );
+}
+
+.infinity-notification--interactive {
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.infinity-notification--interactive:hover {
+  border-color: var(--notification-accent);
+}
+
+.infinity-notification--interactive:focus-visible {
+  outline: 2px solid var(--notification-accent);
+  outline-offset: 2px;
+}
+
+.infinity-notification--sm {
+  padding: 10px;
+  gap: 9px;
+}
+
+.infinity-notification--lg {
+  padding: 18px;
+  gap: 14px;
+}
+
+.infinity-notification__visual {
+  display: flex;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.infinity-notification--sm .infinity-notification__visual {
+  flex-basis: 30px;
+  width: 30px;
+  height: 30px;
+}
+
+.infinity-notification--lg .infinity-notification__visual {
+  flex-basis: 44px;
+  width: 44px;
+  height: 44px;
+}
+
+.infinity-notification__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: color-mix(
+    in srgb,
+    var(--notification-accent) 12%,
+    transparent
+  );
+  color: var(--notification-accent);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.infinity-notification__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.infinity-notification__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.infinity-notification__title {
+  color: var(--notification-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.infinity-notification--lg .infinity-notification__title {
+  font-size: 15px;
+}
+
+.infinity-notification__unread-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--notification-accent);
+}
+
+.infinity-notification__description {
+  margin-top: 4px;
+  color: var(--notification-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.infinity-notification__timestamp {
+  margin-top: 7px;
+  color: var(--notification-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.infinity-notification__actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  gap: 8px;
+}
+
+.infinity-notification__dismiss {
+  display: inline-flex;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: -5px -5px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--notification-muted);
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.infinity-notification__dismiss:hover {
+  background: var(--color-surface-hover, #f3f4f6);
+  color: var(--notification-text);
+}
+
+.infinity-notification__dismiss:focus-visible {
+  outline: 2px solid var(--notification-accent);
+  outline-offset: 2px;
+}

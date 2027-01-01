@@ -1,0 +1,29 @@
+
+.ds-date-time-picker {
+  width: 100%;
+  min-width: 0;
+}
+
+.ds-date-time-picker input[type="datetime-local"] {
+  cursor: pointer;
+}
+
+.ds-date-time-picker input[type="datetime-local"]:disabled {
+  cursor: not-allowed;
+}
+
+.ds-date-time-picker input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 150ms ease;
+}
+
+.ds-date-time-picker input[type="datetime-local"]:hover::-webkit-calendar-picker-indicator {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-date-time-picker input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    transition: none;
+  }
+}

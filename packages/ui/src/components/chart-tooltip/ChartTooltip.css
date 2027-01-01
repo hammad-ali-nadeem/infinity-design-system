@@ -1,0 +1,64 @@
+
+.infinity-chart-tooltip {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  width: max-content;
+  max-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid var(--infinity-tooltip-border, #374151);
+  border-radius: var(--infinity-radius-md, 8px);
+  background: var(--infinity-tooltip-bg, #111827);
+  color: var(--infinity-tooltip-text, #ffffff);
+  box-shadow:
+    0 8px 20px rgb(0 0 0 / 16%),
+    0 2px 5px rgb(0 0 0 / 10%);
+  pointer-events: none;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.infinity-chart-tooltip--top {
+  transform: translate(-50%, calc(-100% - 12px));
+}
+
+.infinity-chart-tooltip--bottom {
+  transform: translate(-50%, 12px);
+}
+
+.infinity-chart-tooltip__marker {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  margin-top: 4px;
+  border-radius: 50%;
+}
+
+.infinity-chart-tooltip__content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.infinity-chart-tooltip__title {
+  color: var(--infinity-tooltip-text, #ffffff);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.infinity-chart-tooltip__label {
+  color: var(--infinity-tooltip-muted, #cbd5e1);
+  font-size: 11px;
+}
+
+.infinity-chart-tooltip__value {
+  color: var(--infinity-tooltip-text, #ffffff);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

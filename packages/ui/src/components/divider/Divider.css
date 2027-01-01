@@ -1,0 +1,109 @@
+
+.infinity-divider {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 0;
+  color: var(--ds-text-secondary);
+}
+
+/* Orientation */
+
+.infinity-divider--horizontal {
+  width: 100%;
+  height: auto;
+  border-top: 1px solid var(--ds-border);
+}
+
+.infinity-divider--vertical {
+  display: inline-block;
+  align-self: stretch;
+  width: 0;
+  min-height: 1em;
+  border-left: 1px solid var(--ds-border);
+}
+
+/* Variants */
+
+.infinity-divider--horizontal.infinity-divider--dashed {
+  border-top-style: dashed;
+}
+
+.infinity-divider--horizontal.infinity-divider--dotted {
+  border-top-style: dotted;
+}
+
+.infinity-divider--vertical.infinity-divider--dashed {
+  border-left-style: dashed;
+}
+
+.infinity-divider--vertical.infinity-divider--dotted {
+  border-left-style: dotted;
+}
+
+/* Spacing */
+
+.infinity-divider--horizontal.infinity-divider--spacing-none {
+  margin-block: 0;
+}
+
+.infinity-divider--horizontal.infinity-divider--spacing-sm {
+  margin-block: 8px;
+}
+
+.infinity-divider--horizontal.infinity-divider--spacing-md {
+  margin-block: 16px;
+}
+
+.infinity-divider--horizontal.infinity-divider--spacing-lg {
+  margin-block: 24px;
+}
+
+.infinity-divider--vertical.infinity-divider--spacing-none {
+  margin-inline: 0;
+}
+
+.infinity-divider--vertical.infinity-divider--spacing-sm {
+  margin-inline: 8px;
+}
+
+.infinity-divider--vertical.infinity-divider--spacing-md {
+  margin-inline: 16px;
+}
+
+.infinity-divider--vertical.infinity-divider--spacing-lg {
+  margin-inline: 24px;
+}
+
+/* Content */
+
+.infinity-divider--with-content {
+  position: relative;
+  justify-content: center;
+  border-top: 0;
+}
+
+.infinity-divider--with-content::before,
+.infinity-divider--with-content::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--ds-border);
+}
+
+.infinity-divider--with-content.infinity-divider--dashed::before,
+.infinity-divider--with-content.infinity-divider--dashed::after {
+  border-top-style: dashed;
+}
+
+.infinity-divider--with-content.infinity-divider--dotted::before,
+.infinity-divider--with-content.infinity-divider--dotted::after {
+  border-top-style: dotted;
+}
+
+.infinity-divider__content {
+  flex: 0 0 auto;
+  padding-inline: 12px;
+  color: var(--ds-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}

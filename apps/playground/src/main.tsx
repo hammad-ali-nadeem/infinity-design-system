@@ -4,12 +4,12 @@ import ReactDOM from "react-dom/client";
 import "@infinity/ui/styles.css";
 import "./playground.css";
 
-import App from "./App.tsx";
+import DocumentationApp from "./documentation/DocumentationApp";
 
 ReactDOM.createRoot(
   document.getElementById("root")!
 ).render(
   <React.StrictMode>
-    <App />
+    <DocumentationApp />
   </React.StrictMode>
 );

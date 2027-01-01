@@ -1,0 +1,139 @@
+
+.infinity-scatter-chart {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--infinity-text, #1f2937);
+  font-family: inherit;
+}
+
+.infinity-scatter-chart__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.infinity-scatter-chart__title {
+  margin: 0;
+  color: var(--infinity-heading, #111827);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.infinity-scatter-chart__description {
+  margin: 0;
+  color: var(--infinity-muted, #6b7280);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.infinity-scatter-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.infinity-scatter-chart__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--infinity-muted, #6b7280);
+  font-size: 12px;
+}
+
+.infinity-scatter-chart__legend-color {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+}
+
+.infinity-scatter-chart__canvas {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.infinity-scatter-chart__svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.infinity-scatter-chart__grid line {
+  stroke: var(--infinity-border, #e5e7eb);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.infinity-scatter-chart__axes line {
+  stroke: var(--infinity-border-strong, #9ca3af);
+  stroke-width: 1.2;
+}
+
+.infinity-scatter-chart__axis-ticks text {
+  fill: var(--infinity-muted, #6b7280);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.infinity-scatter-chart__line {
+  pointer-events: none;
+}
+
+.infinity-scatter-chart__point {
+  cursor: pointer;
+  stroke: var(--infinity-surface, #ffffff);
+  stroke-width: 1.5;
+  outline: none;
+  transition:
+    r 140ms ease,
+    opacity 140ms ease;
+}
+
+.infinity-scatter-chart__point:hover,
+.infinity-scatter-chart__point--active {
+  stroke-width: 2.5;
+  filter: brightness(1.08);
+}
+
+.infinity-scatter-chart__point:focus-visible {
+  stroke: var(--infinity-focus, #111827);
+  stroke-width: 2.5;
+}
+
+.infinity-scatter-chart__axis-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--infinity-muted, #6b7280);
+  font-size: 12px;
+}
+
+.infinity-scatter-chart__empty {
+  display: flex;
+  min-height: 220px;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border: 1px dashed var(--infinity-border, #d1d5db);
+  border-radius: 8px;
+  color: var(--infinity-muted, #6b7280);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .infinity-scatter-chart__legend {
+    gap: 10px 14px;
+  }
+
+  .infinity-scatter-chart__axis-labels {
+    font-size: 11px;
+  }
+}

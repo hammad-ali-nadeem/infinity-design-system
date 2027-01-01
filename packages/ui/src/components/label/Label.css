@@ -1,0 +1,53 @@
+
+.ds-label-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ds-label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: var(--ds-color-text, #111827);
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.ds-label[data-size="sm"] {
+  font-size: 12px;
+}
+
+.ds-label[data-size="md"] {
+  font-size: 14px;
+}
+
+.ds-label[data-size="lg"] {
+  font-size: 16px;
+}
+
+.ds-label--disabled {
+  color: var(--ds-color-text-disabled, #9ca3af);
+  cursor: not-allowed;
+}
+
+.ds-label__required {
+  color: var(--ds-color-danger, #dc2626);
+  font-weight: 600;
+}
+
+.ds-label__optional {
+  color: var(--ds-color-text-secondary, #6b7280);
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+.ds-label__description {
+  color: var(--ds-color-text-secondary, #6b7280);
+  font-size: 12px;
+  line-height: 1.5;
+}

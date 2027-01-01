@@ -1,0 +1,18 @@
+.ds-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.ds-form[data-spacing="sm"] {
+  gap: 12px;
+}
+
+.ds-form[data-spacing="md"] {
+  gap: 16px;
+}
+
+.ds-form[data-spacing="lg"] {
+  gap: 24px;
+}

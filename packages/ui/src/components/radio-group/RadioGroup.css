@@ -1,0 +1,203 @@
+
+.infinity-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--ds-text);
+  font-family: var(--ds-font-family, inherit);
+  border: 0;
+}
+
+.infinity-radio-group--full-width {
+  width: 100%;
+}
+
+.infinity-radio-group__legend {
+  margin: 0;
+  padding: 0;
+  color: var(--ds-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.infinity-radio-group__required {
+  color: var(--ds-danger);
+}
+
+.infinity-radio-group__description {
+  margin: -6px 0 0;
+  color: var(--ds-text-secondary);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.infinity-radio-group__options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.infinity-radio-group--horizontal .infinity-radio-group__options {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 24px;
+  row-gap: 12px;
+}
+
+.infinity-radio-group__option {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+  user-select: none;
+}
+
+.infinity-radio-group__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+.infinity-radio-group__control {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: 50%;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.infinity-radio-group__indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.infinity-radio-group__input:checked
+  + .infinity-radio-group__control {
+  background: var(--ds-primary);
+  border-color: var(--ds-primary);
+}
+
+.infinity-radio-group__input:checked
+  + .infinity-radio-group__control
+  .infinity-radio-group__indicator {
+  opacity: 1;
+}
+
+.infinity-radio-group__input:focus-visible
+  + .infinity-radio-group__control {
+  outline: 2px solid var(--ds-primary);
+  outline-offset: 2px;
+}
+
+.infinity-radio-group__content {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.infinity-radio-group__text {
+  color: var(--ds-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.infinity-radio-group__option-description {
+  color: var(--ds-text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.infinity-radio-group__helper {
+  margin: -4px 0 0;
+  color: var(--ds-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.infinity-radio-group__error-message {
+  margin: -4px 0 0;
+  color: var(--ds-danger);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.infinity-radio-group--sm .infinity-radio-group__control {
+  width: 16px;
+  height: 16px;
+}
+
+.infinity-radio-group--sm .infinity-radio-group__indicator {
+  width: 7px;
+  height: 7px;
+}
+
+.infinity-radio-group--sm .infinity-radio-group__text {
+  font-size: 13px;
+}
+
+.infinity-radio-group--lg .infinity-radio-group__control {
+  width: 22px;
+  height: 22px;
+}
+
+.infinity-radio-group--lg .infinity-radio-group__indicator {
+  width: 10px;
+  height: 10px;
+}
+
+.infinity-radio-group--lg .infinity-radio-group__text {
+  font-size: 15px;
+}
+
+.infinity-radio-group--error .infinity-radio-group__control {
+  border-color: var(--ds-danger);
+}
+
+.infinity-radio-group__option--disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.infinity-radio-group--disabled .infinity-radio-group__option {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-radio-group__control {
+    transition: none;
+  }
+}

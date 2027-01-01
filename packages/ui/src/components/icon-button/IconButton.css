@@ -1,0 +1,145 @@
+
+.infinity-icon-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-md);
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.infinity-icon-button:focus-visible {
+  outline: 2px solid var(--ds-primary);
+  outline-offset: 2px;
+}
+
+.infinity-icon-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Sizes */
+
+.infinity-icon-button--sm {
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+}
+
+.infinity-icon-button--md {
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+}
+
+.infinity-icon-button--lg {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+}
+
+.infinity-icon-button--xl {
+  width: 52px;
+  height: 52px;
+  font-size: 22px;
+}
+
+/* Icon */
+
+.infinity-icon-button__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+}
+
+.infinity-icon-button__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Variants */
+
+.infinity-icon-button--primary {
+  background: var(--ds-primary);
+  color: #ffffff;
+}
+
+.infinity-icon-button--primary:hover:not(:disabled) {
+  background: var(--ds-primary-hover);
+}
+
+.infinity-icon-button--secondary {
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
+  border-color: var(--ds-border);
+}
+
+.infinity-icon-button--secondary:hover:not(:disabled) {
+  background: var(--ds-surface);
+}
+
+.infinity-icon-button--outline {
+  background: transparent;
+  color: var(--ds-text);
+  border-color: var(--ds-border);
+}
+
+.infinity-icon-button--outline:hover:not(:disabled) {
+  background: var(--ds-surface);
+}
+
+.infinity-icon-button--ghost {
+  background: transparent;
+  color: var(--ds-text-secondary);
+}
+
+.infinity-icon-button--ghost:hover:not(:disabled) {
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
+}
+
+.infinity-icon-button--destructive {
+  background: var(--ds-danger);
+  color: #ffffff;
+}
+
+.infinity-icon-button--destructive:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+/* Loading */
+
+.infinity-icon-button__spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: infinity-icon-button-spin 0.7s linear infinite;
+}
+
+@keyframes infinity-icon-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-icon-button,
+  .infinity-icon-button__spinner {
+    transition: none;
+    animation-duration: 2s;
+  }
+}

@@ -1,0 +1,178 @@
+.infinity-kanban-board {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 4px 4px 12px;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--ds-color-scrollbar-thumb, #aab3c0)
+    transparent;
+}
+
+.infinity-kanban-board__column {
+  display: flex;
+  flex: 0 0 280px;
+  flex-direction: column;
+  min-width: 0;
+  max-height: 620px;
+  padding: 12px;
+  border: 1px solid var(--ds-color-border, #e1e5eb);
+  border-radius: var(--ds-radius-lg, 10px);
+  background: var(--ds-color-surface-secondary, #f7f8fa);
+  box-sizing: border-box;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.infinity-kanban-board__column--active {
+  border-color: var(--ds-color-primary, #2563eb);
+  background: var(--ds-color-primary-subtle, #eff6ff);
+}
+
+.infinity-kanban-board__column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 2px 12px;
+}
+
+.infinity-kanban-board__column-title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ds-color-text, #202939);
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.infinity-kanban-board__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--ds-color-surface, #ffffff);
+  color: var(--ds-color-text-secondary, #667085);
+  font-size: 12px;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+.infinity-kanban-board__cards {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 90px;
+  overflow-y: auto;
+  padding: 2px;
+  scrollbar-width: thin;
+}
+
+.infinity-kanban-board__card {
+  padding: 12px;
+  border: 1px solid var(--ds-color-border, #e1e5eb);
+  border-radius: var(--ds-radius-md, 7px);
+  background: var(--ds-color-surface, #ffffff);
+  color: var(--ds-color-text, #202939);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  cursor: grab;
+  overflow-wrap: anywhere;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease;
+}
+
+.infinity-kanban-board__card:hover {
+  border-color: var(--ds-color-border-strong, #b8c1ce);
+  box-shadow: 0 3px 8px rgba(16, 24, 40, 0.07);
+}
+
+.infinity-kanban-board__card:focus-visible {
+  outline: 2px solid var(--ds-color-focus, #2563eb);
+  outline-offset: 2px;
+}
+
+.infinity-kanban-board__card:active {
+  cursor: grabbing;
+}
+
+.infinity-kanban-board__card--dragging {
+  opacity: 0.4;
+}
+
+.infinity-kanban-board__badge {
+  display: inline-flex;
+  margin-bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--ds-color-primary-subtle, #eff6ff);
+  color: var(--ds-color-primary, #2563eb);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.infinity-kanban-board__card-title {
+  margin: 0;
+  color: var(--ds-color-text, #202939);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.infinity-kanban-board__description {
+  margin: 6px 0 0;
+  color: var(--ds-color-text-secondary, #667085);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.infinity-kanban-board__metadata {
+  margin-top: 10px;
+  color: var(--ds-color-text-secondary, #667085);
+  font-size: 11px;
+}
+
+.infinity-kanban-board__empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  border: 1px dashed var(--ds-color-border, #d9dee7);
+  border-radius: var(--ds-radius-md, 7px);
+  color: var(--ds-color-text-secondary, #667085);
+  font-size: 12px;
+}
+
+.infinity-kanban-board--disabled .infinity-kanban-board__card {
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .infinity-kanban-board {
+    gap: 12px;
+  }
+
+  .infinity-kanban-board__column {
+    flex-basis: min(280px, 85vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-kanban-board__column,
+  .infinity-kanban-board__card {
+    transition: none;
+  }
+}

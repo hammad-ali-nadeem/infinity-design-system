@@ -1,0 +1,191 @@
+
+.infinity-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  color: var(--ds-text);
+}
+
+.infinity-pagination__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.infinity-pagination__pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.infinity-pagination__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  color: var(--ds-text-secondary);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.infinity-pagination__button:hover:not(:disabled) {
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
+}
+
+.infinity-pagination__button:focus-visible {
+  outline: 2px solid var(--ds-primary);
+  outline-offset: 2px;
+}
+
+.infinity-pagination__button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.infinity-pagination__button--active {
+  background: var(--ds-primary);
+  color: white;
+  font-weight: 600;
+}
+
+.infinity-pagination__button--active:hover:not(:disabled) {
+  background: var(--ds-primary-hover);
+  color: white;
+}
+
+.infinity-pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  color: var(--ds-text-secondary);
+}
+
+.infinity-pagination__count {
+  color: var(--ds-text-secondary);
+  font-size: 14px;
+}
+
+.infinity-pagination__page-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ds-text-secondary);
+  font-size: 14px;
+}
+
+.infinity-pagination__page-size select {
+  min-height: 34px;
+  padding: 4px 28px 4px 8px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  font: inherit;
+}
+
+.infinity-pagination__page-size select:focus-visible {
+  outline: 2px solid var(--ds-primary);
+  outline-offset: 2px;
+}
+
+/* Sizes */
+
+.infinity-pagination--sm .infinity-pagination__button {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  font-size: 12px;
+}
+
+.infinity-pagination--md .infinity-pagination__button {
+  min-width: 36px;
+  height: 36px;
+  font-size: 14px;
+}
+
+.infinity-pagination--lg .infinity-pagination__button {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 16px;
+}
+
+/* Outline */
+
+.infinity-pagination--outline .infinity-pagination__button {
+  border-color: var(--ds-border);
+  background: var(--ds-surface);
+}
+
+.infinity-pagination--outline .infinity-pagination__button--active {
+  border-color: var(--ds-primary);
+  background: var(--ds-primary);
+  color: white;
+}
+
+/* Pills */
+
+.infinity-pagination--pills .infinity-pagination__button {
+  border-radius: 999px;
+}
+
+/* Semantic colors */
+
+.infinity-pagination--success .infinity-pagination__button--active {
+  background: var(--ds-success);
+  color: white;
+}
+
+.infinity-pagination--danger .infinity-pagination__button--active {
+  background: var(--ds-danger);
+  color: white;
+}
+
+.infinity-pagination--success .infinity-pagination__button--active:hover:not(:disabled) {
+  background: var(--ds-success);
+}
+
+.infinity-pagination--danger .infinity-pagination__button--active:hover:not(:disabled) {
+  background: var(--ds-danger);
+}
+
+@media (max-width: 600px) {
+  .infinity-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .infinity-pagination__controls {
+    width: 100%;
+  }
+
+  .infinity-pagination__pages {
+    width: 100%;
+  }
+
+  .infinity-pagination__navigation {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-pagination__button {
+    transition: none;
+  }
+}

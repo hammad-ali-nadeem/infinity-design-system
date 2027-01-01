@@ -1,0 +1,26 @@
+@font-face {
+  font-family: "Infinity Icons";
+  src: url("./fonts/infinity-icons.woff2") format("woff2"),
+       url("./fonts/infinity-icons.woff") format("woff"),
+       url("./fonts/infinity-icons.ttf") format("truetype");
+  font-style: normal;
+  font-weight: normal;
+  font-display: block;
+}
+
+.infinity-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  font-family: "Infinity Icons", sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+  speak: never;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant: normal;
+  font-feature-settings: normal;
+}

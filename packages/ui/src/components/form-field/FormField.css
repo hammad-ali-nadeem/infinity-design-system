@@ -1,0 +1,45 @@
+.ds-form-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 6px;
+}
+
+.ds-form-field__label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  color: var(--ds-color-text, #111827);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ds-form-field__required {
+  color: var(--ds-color-danger, #dc2626);
+}
+
+.ds-form-field__optional {
+  color: var(--ds-color-text-secondary, #6b7280);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.ds-form-field__control {
+  width: 100%;
+  min-width: 0;
+}
+
+.ds-form-field__helper {
+  color: var(--ds-color-text-secondary, #6b7280);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ds-form-field__error {
+  color: var(--ds-color-danger, #dc2626);
+  font-size: 13px;
+  line-height: 1.5;
+}

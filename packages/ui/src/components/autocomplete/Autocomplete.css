@@ -1,0 +1,224 @@
+
+.ds-autocomplete {
+  position: relative;
+  width: 100%;
+  color: var(--ds-color-text, #111827);
+}
+
+.ds-autocomplete__control {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  box-sizing: border-box;
+  border: 1px solid var(--ds-color-border, #d1d5db);
+  border-radius: var(--ds-radius-md, 6px);
+  background: var(--ds-color-surface, #ffffff);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.ds-autocomplete__control:focus-within {
+  border-color: var(--ds-color-primary, #2563eb);
+  box-shadow: 0 0 0 3px var(--ds-color-primary-subtle, #dbeafe);
+}
+
+.ds-autocomplete__input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 0;
+  outline: none;
+  color: var(--ds-color-text, #111827);
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+}
+
+.ds-autocomplete__input::placeholder {
+  color: var(--ds-color-text-tertiary, #9ca3af);
+}
+
+.ds-autocomplete__input:disabled {
+  cursor: not-allowed;
+}
+
+.ds-autocomplete__clear,
+.ds-autocomplete__indicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  color: var(--ds-color-text-secondary, #6b7280);
+  background: transparent;
+}
+
+.ds-autocomplete__clear {
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.ds-autocomplete__clear:hover {
+  color: var(--ds-color-text, #111827);
+  background: var(--ds-color-surface-subtle, #f3f4f6);
+}
+
+.ds-autocomplete__clear svg,
+.ds-autocomplete__indicator svg {
+  width: 17px;
+  height: 17px;
+}
+
+.ds-autocomplete__dropdown {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 5px);
+  right: 0;
+  left: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--ds-color-border, #e5e7eb);
+  border-radius: var(--ds-radius-md, 6px);
+  background: var(--ds-color-surface, #ffffff);
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 8%),
+    0 10px 20px -5px rgb(0 0 0 / 10%);
+}
+
+.ds-autocomplete__list {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+}
+
+.ds-autocomplete__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 5px;
+  color: var(--ds-color-text, #111827);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.ds-autocomplete__option:hover,
+.ds-autocomplete__option--active {
+  background: var(--ds-color-surface-subtle, #f3f4f6);
+}
+
+.ds-autocomplete__option--selected {
+  color: var(--ds-color-primary, #2563eb);
+  font-weight: 600;
+}
+
+.ds-autocomplete__option--disabled {
+  color: var(--ds-color-text-tertiary, #9ca3af);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ds-autocomplete__option-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ds-autocomplete__option-label {
+  font-size: 14px;
+}
+
+.ds-autocomplete__option-description {
+  color: var(--ds-color-text-secondary, #6b7280);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.ds-autocomplete__check {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+}
+
+.ds-autocomplete__message {
+  padding: 14px 10px;
+  color: var(--ds-color-text-secondary, #6b7280);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Sizes */
+
+.ds-autocomplete--sm .ds-autocomplete__control {
+  min-height: 32px;
+}
+
+.ds-autocomplete--sm .ds-autocomplete__input {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+
+.ds-autocomplete--sm .ds-autocomplete__option {
+  padding: 7px 9px;
+}
+
+.ds-autocomplete--sm .ds-autocomplete__option-label {
+  font-size: 12px;
+}
+
+.ds-autocomplete--lg .ds-autocomplete__control {
+  min-height: 48px;
+}
+
+.ds-autocomplete--lg .ds-autocomplete__input {
+  padding: 12px 14px;
+  font-size: 15px;
+}
+
+.ds-autocomplete--lg .ds-autocomplete__option {
+  padding: 11px 12px;
+}
+
+.ds-autocomplete--lg .ds-autocomplete__option-label {
+  font-size: 15px;
+}
+
+/* Disabled */
+
+.ds-autocomplete--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ds-autocomplete--disabled .ds-autocomplete__control {
+  background: var(--ds-color-surface-subtle, #f3f4f6);
+}
+
+/* Focus */
+
+.ds-autocomplete__clear:focus-visible,
+.ds-autocomplete__option:focus-visible {
+  outline: 2px solid var(--ds-color-primary, #2563eb);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-autocomplete__control,
+  .ds-autocomplete__option {
+    transition: none;
+  }
+}

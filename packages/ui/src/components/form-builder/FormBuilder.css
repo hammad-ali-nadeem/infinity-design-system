@@ -1,0 +1,278 @@
+
+.infinity-form-builder {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--infinity-text, #1f2937);
+  font-family: inherit;
+}
+
+.infinity-form-builder__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.infinity-form-builder--columns-2 .infinity-form-builder__fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.infinity-form-builder--columns-3 .infinity-form-builder__fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.infinity-form-builder__field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.infinity-form-builder__label {
+  color: var(--infinity-text, #1f2937);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.infinity-form-builder__required {
+  color: var(--infinity-danger, #dc2626);
+}
+
+.infinity-form-builder__control {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: var(--infinity-radius-md, 7px);
+  outline: none;
+  background: var(--infinity-surface, #ffffff);
+  color: var(--infinity-text, #1f2937);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.infinity-form-builder__control::placeholder {
+  color: var(--infinity-text-muted, #9ca3af);
+}
+
+.infinity-form-builder__control:focus {
+  border-color: var(--infinity-primary, #4f46e5);
+  box-shadow: 0 0 0 3px
+    var(--infinity-focus-ring, rgba(79, 70, 229, 0.13));
+}
+
+.infinity-form-builder__control:disabled {
+  background: var(--infinity-surface-disabled, #f3f4f6);
+  color: var(--infinity-text-muted, #9ca3af);
+  cursor: not-allowed;
+}
+
+textarea.infinity-form-builder__control {
+  min-height: 100px;
+  resize: vertical;
+}
+
+select.infinity-form-builder__control {
+  cursor: pointer;
+}
+
+.infinity-form-builder__description {
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.infinity-form-builder__error {
+  color: var(--infinity-danger, #dc2626);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.infinity-form-builder__field:has(.infinity-form-builder__error)
+  .infinity-form-builder__control {
+  border-color: var(--infinity-danger, #dc2626);
+}
+
+.infinity-form-builder__field:has(.infinity-form-builder__error)
+  .infinity-form-builder__control:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.infinity-form-builder__radio-group {
+  display: flex;
+  min-height: 40px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.infinity-form-builder__radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--infinity-text, #374151);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.infinity-form-builder__radio-option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--infinity-primary, #4f46e5);
+  cursor: pointer;
+}
+
+.infinity-form-builder__radio-option input:disabled {
+  cursor: not-allowed;
+}
+
+.infinity-form-builder__choice {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 9px;
+  color: var(--infinity-text, #374151);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.infinity-form-builder__choice input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--infinity-primary, #4f46e5);
+  cursor: pointer;
+}
+
+.infinity-form-builder__choice input:disabled {
+  cursor: not-allowed;
+}
+
+.infinity-form-builder__choice--switch {
+  gap: 10px;
+}
+
+.infinity-form-builder__choice--switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.infinity-form-builder__switch-track {
+  position: relative;
+  display: inline-flex;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--infinity-border-strong, #9ca3af);
+  transition: background-color 0.2s ease;
+}
+
+.infinity-form-builder__switch-thumb {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.infinity-form-builder__choice--switch
+  input:checked
+  + .infinity-form-builder__switch-track {
+  background: var(--infinity-primary, #4f46e5);
+}
+
+.infinity-form-builder__choice--switch
+  input:checked
+  + .infinity-form-builder__switch-track
+  .infinity-form-builder__switch-thumb {
+  transform: translateX(16px);
+}
+
+.infinity-form-builder__choice--switch
+  input:focus-visible
+  + .infinity-form-builder__switch-track {
+  outline: 2px solid var(--infinity-primary, #4f46e5);
+  outline-offset: 3px;
+}
+
+.infinity-form-builder__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.infinity-form-builder__submit {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border: 1px solid var(--infinity-primary, #4f46e5);
+  border-radius: var(--infinity-radius-md, 7px);
+  background: var(--infinity-primary, #4f46e5);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.infinity-form-builder__submit:hover:not(:disabled) {
+  border-color: var(--infinity-primary-hover, #4338ca);
+  background: var(--infinity-primary-hover, #4338ca);
+}
+
+.infinity-form-builder__submit:focus-visible {
+  outline: 2px solid var(--infinity-primary, #4f46e5);
+  outline-offset: 3px;
+}
+
+.infinity-form-builder__submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  .infinity-form-builder--columns-3 .infinity-form-builder__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .infinity-form-builder--columns-2 .infinity-form-builder__fields,
+  .infinity-form-builder--columns-3 .infinity-form-builder__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .infinity-form-builder__footer {
+    justify-content: stretch;
+  }
+
+  .infinity-form-builder__submit {
+    width: 100%;
+  }
+}

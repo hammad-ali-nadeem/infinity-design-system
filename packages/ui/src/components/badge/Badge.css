@@ -1,0 +1,159 @@
+
+.infinity-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.infinity-badge__content {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sizes */
+
+.infinity-badge--sm {
+  min-height: 20px;
+  padding: 2px 7px;
+  font-size: 11px;
+  gap: 5px;
+}
+
+.infinity-badge--md {
+  min-height: 24px;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+
+.infinity-badge--lg {
+  min-height: 28px;
+  padding: 4px 11px;
+  font-size: 13px;
+  gap: 7px;
+}
+
+/* Shape */
+
+.infinity-badge--pill {
+  border-radius: 999px;
+}
+
+/* Status dot */
+
+.infinity-badge__dot {
+  display: block;
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.infinity-badge--sm .infinity-badge__dot {
+  width: 5px;
+  height: 5px;
+}
+
+.infinity-badge--lg .infinity-badge__dot {
+  width: 7px;
+  height: 7px;
+}
+
+/* Neutral */
+
+.infinity-badge--neutral {
+  color: var(--ds-text-secondary);
+  background: var(--ds-surface-raised);
+  border-color: var(--ds-border);
+}
+
+/* Primary */
+
+.infinity-badge--primary {
+  color: var(--ds-primary);
+  background: color-mix(
+    in srgb,
+    var(--ds-primary) 12%,
+    transparent
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--ds-primary) 25%,
+    transparent
+  );
+}
+
+/* Success */
+
+.infinity-badge--success {
+  color: var(--ds-success);
+  background: color-mix(
+    in srgb,
+    var(--ds-success) 12%,
+    transparent
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--ds-success) 25%,
+    transparent
+  );
+}
+
+/* Warning */
+
+.infinity-badge--warning {
+  color: var(--ds-warning);
+  background: color-mix(
+    in srgb,
+    var(--ds-warning) 12%,
+    transparent
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--ds-warning) 25%,
+    transparent
+  );
+}
+
+/* Danger */
+
+.infinity-badge--danger {
+  color: var(--ds-danger);
+  background: color-mix(
+    in srgb,
+    var(--ds-danger) 12%,
+    transparent
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--ds-danger) 25%,
+    transparent
+  );
+}
+
+/* Info */
+
+.infinity-badge--info {
+  color: var(--ds-info, var(--ds-primary));
+  background: color-mix(
+    in srgb,
+    var(--ds-info, var(--ds-primary)) 12%,
+    transparent
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--ds-info, var(--ds-primary)) 25%,
+    transparent
+  );
+}

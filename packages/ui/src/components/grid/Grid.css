@@ -1,0 +1,50 @@
+
+.infinity-grid {
+  display: grid;
+  grid-template-columns: var(--infinity-grid-columns);
+  grid-template-rows: var(--infinity-grid-rows);
+  row-gap: var(--infinity-grid-row-gap);
+  column-gap: var(--infinity-grid-column-gap);
+  align-items: var(--infinity-grid-align);
+  justify-items: var(--infinity-grid-justify-items);
+  justify-content: var(--infinity-grid-justify-content);
+  grid-auto-flow: var(--infinity-grid-auto-flow);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .infinity-grid {
+    grid-template-columns:
+      var(--infinity-grid-sm, var(--infinity-grid-columns));
+  }
+}
+
+@media (min-width: 768px) {
+  .infinity-grid {
+    grid-template-columns:
+      var(--infinity-grid-md, var(--infinity-grid-sm, var(--infinity-grid-columns)));
+  }
+}
+
+@media (min-width: 1024px) {
+  .infinity-grid {
+    grid-template-columns:
+      var(
+        --infinity-grid-lg,
+        var(--infinity-grid-md, var(--infinity-grid-sm, var(--infinity-grid-columns)))
+      );
+  }
+}
+
+@media (min-width: 1280px) {
+  .infinity-grid {
+    grid-template-columns:
+      var(
+        --infinity-grid-xl,
+        var(
+          --infinity-grid-lg,
+          var(--infinity-grid-md, var(--infinity-grid-sm, var(--infinity-grid-columns)))
+        )
+      );
+  }
+}

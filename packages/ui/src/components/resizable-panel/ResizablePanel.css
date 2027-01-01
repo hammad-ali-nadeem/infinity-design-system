@@ -1,0 +1,98 @@
+.infinity-resizable-panel {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  background: var(--ds-color-surface, #ffffff);
+}
+
+.infinity-resizable-panel--horizontal {
+  flex-direction: column;
+  height: 100%;
+}
+
+.infinity-resizable-panel--vertical {
+  flex-direction: column;
+  width: 100%;
+}
+
+.infinity-resizable-panel__content {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.infinity-resizable-panel__handle {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+}
+
+.infinity-resizable-panel--horizontal
+  .infinity-resizable-panel__handle {
+  top: 0;
+  right: -4px;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+}
+
+.infinity-resizable-panel--vertical
+  .infinity-resizable-panel__handle {
+  right: 0;
+  bottom: -4px;
+  left: 0;
+  height: 8px;
+  cursor: row-resize;
+}
+
+.infinity-resizable-panel__handle-indicator {
+  display: block;
+  width: 3px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--ds-color-border-strong, #b8c1ce);
+  transition:
+    background-color 150ms ease,
+    height 150ms ease,
+    width 150ms ease;
+}
+
+.infinity-resizable-panel--vertical
+  .infinity-resizable-panel__handle-indicator {
+  width: 32px;
+  height: 3px;
+}
+
+.infinity-resizable-panel__handle:hover
+  .infinity-resizable-panel__handle-indicator,
+.infinity-resizable-panel__handle:focus-visible
+  .infinity-resizable-panel__handle-indicator {
+  background: var(--ds-color-primary, #2563eb);
+}
+
+.infinity-resizable-panel__handle:focus-visible {
+  outline: 2px solid var(--ds-color-focus, #2563eb);
+  outline-offset: -2px;
+}
+
+.infinity-resizable-panel--disabled
+  .infinity-resizable-panel__handle {
+  cursor: not-allowed;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-resizable-panel__handle-indicator {
+    transition: none;
+  }
+}

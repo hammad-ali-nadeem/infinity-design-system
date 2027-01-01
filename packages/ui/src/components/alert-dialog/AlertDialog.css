@@ -1,0 +1,68 @@
+
+.ds-alert-dialog__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: center;
+}
+
+.ds-alert-dialog__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-size: 26px;
+}
+
+.ds-alert-dialog__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.ds-alert-dialog__content[data-variant="info"] .ds-alert-dialog__icon {
+  color: var(--ds-color-info, #2563eb);
+  background: var(--ds-color-info-subtle, #eff6ff);
+}
+
+.ds-alert-dialog__content[data-variant="success"] .ds-alert-dialog__icon {
+  color: var(--ds-color-success, #16a34a);
+  background: var(--ds-color-success-subtle, #f0fdf4);
+}
+
+.ds-alert-dialog__content[data-variant="warning"] .ds-alert-dialog__icon {
+  color: var(--ds-color-warning, #d97706);
+  background: var(--ds-color-warning-subtle, #fffbeb);
+}
+
+.ds-alert-dialog__content[data-variant="danger"] .ds-alert-dialog__icon {
+  color: var(--ds-color-danger, #dc2626);
+  background: var(--ds-color-danger-subtle, #fef2f2);
+}
+
+.ds-alert-dialog__body {
+  width: 100%;
+  color: inherit;
+  line-height: 1.6;
+}
+
+.ds-alert-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .ds-alert-dialog__actions {
+    width: 100%;
+  }
+
+  .ds-alert-dialog__actions > * {
+    width: 100%;
+  }
+}

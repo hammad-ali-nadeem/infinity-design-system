@@ -1,0 +1,152 @@
+
+.infinity-status-indicator {
+  --status-color: var(--infinity-color-neutral-500, #737373);
+  --status-background: var(--infinity-color-neutral-100, #f5f5f5);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  color: var(--infinity-color-text-primary, #171717);
+  font-family: inherit;
+  vertical-align: middle;
+}
+
+.infinity-status-indicator__dot {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--status-color);
+}
+
+.infinity-status-indicator__label {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.infinity-status-indicator__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.infinity-status-indicator__icon > svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* Sizes */
+
+.infinity-status-indicator--sm {
+  gap: 0.375rem;
+  font-size: 0.75rem;
+}
+
+.infinity-status-indicator--sm .infinity-status-indicator__dot {
+  width: 0.375rem;
+  height: 0.375rem;
+}
+
+.infinity-status-indicator--md {
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.infinity-status-indicator--md .infinity-status-indicator__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+.infinity-status-indicator--lg {
+  gap: 0.625rem;
+  font-size: 1rem;
+}
+
+.infinity-status-indicator--lg .infinity-status-indicator__dot {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+/* Status colors */
+
+.infinity-status-indicator--online,
+.infinity-status-indicator--success {
+  --status-color: var(--infinity-color-success-500, #16a34a);
+  --status-background: var(--infinity-color-success-100, #dcfce7);
+}
+
+.infinity-status-indicator--offline {
+  --status-color: var(--infinity-color-neutral-500, #737373);
+  --status-background: var(--infinity-color-neutral-100, #f5f5f5);
+}
+
+.infinity-status-indicator--away,
+.infinity-status-indicator--pending,
+.infinity-status-indicator--warning {
+  --status-color: var(--infinity-color-warning-500, #d97706);
+  --status-background: var(--infinity-color-warning-100, #fef3c7);
+}
+
+.infinity-status-indicator--busy,
+.infinity-status-indicator--error {
+  --status-color: var(--infinity-color-danger-500, #dc2626);
+  --status-background: var(--infinity-color-danger-100, #fee2e2);
+}
+
+.infinity-status-indicator--info {
+  --status-color: var(--infinity-color-info-500, #2563eb);
+  --status-background: var(--infinity-color-info-100, #dbeafe);
+}
+
+.infinity-status-indicator--processing {
+  --status-color: var(--infinity-color-primary-500, #6366f1);
+  --status-background: var(--infinity-color-primary-100, #e0e7ff);
+}
+
+/* Pill variant */
+
+.infinity-status-indicator--pill {
+  padding: 0.375rem 0.625rem;
+  border-radius: 999px;
+  background-color: var(--status-background);
+  color: var(--status-color);
+}
+
+.infinity-status-indicator--pill .infinity-status-indicator__dot {
+  background-color: var(--status-color);
+}
+
+.infinity-status-indicator--pill.infinity-status-indicator--sm {
+  padding: 0.25rem 0.5rem;
+}
+
+.infinity-status-indicator--pill.infinity-status-indicator--lg {
+  padding: 0.5rem 0.75rem;
+}
+
+/* Pulse animation */
+
+.infinity-status-indicator--pulse .infinity-status-indicator__dot {
+  animation: infinity-status-indicator-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes infinity-status-indicator-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-color) 35%, transparent);
+  }
+
+  50% {
+    box-shadow: 0 0 0 0.3rem transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-status-indicator--pulse .infinity-status-indicator__dot {
+    animation: none;
+  }
+}

@@ -1,0 +1,29 @@
+
+.ds-date-picker {
+  width: 100%;
+  min-width: 0;
+}
+
+.ds-date-picker input[type="date"] {
+  cursor: pointer;
+}
+
+.ds-date-picker input[type="date"]:disabled {
+  cursor: not-allowed;
+}
+
+.ds-date-picker input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 150ms ease;
+}
+
+.ds-date-picker input[type="date"]:hover::-webkit-calendar-picker-indicator {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-date-picker input[type="date"]::-webkit-calendar-picker-indicator {
+    transition: none;
+  }
+}

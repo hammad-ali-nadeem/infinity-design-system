@@ -1,0 +1,34 @@
+
+.ds-date-range-picker {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ds-date-range-picker__field {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.ds-date-range-picker__separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: 40px;
+  color: var(--ds-color-text-secondary, #6b7280);
+}
+
+@media (max-width: 480px) {
+  .ds-date-range-picker {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .ds-date-range-picker__separator {
+    display: none;
+  }
+}

@@ -1,0 +1,99 @@
+
+.infinity-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.infinity-spinner__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: infinity-spinner-rotate 0.8s linear infinite;
+}
+
+.infinity-spinner__track {
+  stroke: currentColor;
+  opacity: 0.2;
+}
+
+.infinity-spinner__indicator {
+  stroke: currentColor;
+  stroke-dasharray: 90 150;
+  stroke-dashoffset: 0;
+  transform-origin: center;
+  animation: infinity-spinner-dash 1.4s ease-in-out infinite;
+}
+
+/* Sizes */
+
+.infinity-spinner--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.infinity-spinner--md {
+  width: 24px;
+  height: 24px;
+}
+
+.infinity-spinner--lg {
+  width: 36px;
+  height: 36px;
+}
+
+.infinity-spinner--xl {
+  width: 48px;
+  height: 48px;
+}
+
+/* Variants */
+
+.infinity-spinner--primary {
+  color: var(--ds-primary);
+}
+
+.infinity-spinner--current {
+  color: currentColor;
+}
+
+.infinity-spinner--white {
+  color: #ffffff;
+}
+
+/* Animations */
+
+@keyframes infinity-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes infinity-spinner-dash {
+  0% {
+    stroke-dasharray: 1 150;
+    stroke-dashoffset: 0;
+  }
+
+  50% {
+    stroke-dasharray: 90 150;
+    stroke-dashoffset: -35;
+  }
+
+  100% {
+    stroke-dasharray: 90 150;
+    stroke-dashoffset: -124;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-spinner__svg,
+  .infinity-spinner__indicator {
+    animation-duration: 2s;
+  }
+}

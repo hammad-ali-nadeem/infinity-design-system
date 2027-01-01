@@ -1,0 +1,102 @@
+
+.infinity-stack {
+  display: flex;
+  flex-direction: var(--infinity-stack-direction, column);
+  min-width: 0;
+  gap: var(--infinity-stack-gap, 16px);
+  align-items: var(--infinity-stack-align, stretch);
+  justify-content: var(--infinity-stack-justify, flex-start);
+}
+
+.infinity-stack--reverse {
+  flex-direction: column-reverse;
+}
+
+.infinity-stack--reverse.infinity-stack--divided {
+  flex-direction: column-reverse;
+}
+
+.infinity-stack--wrap {
+  flex-wrap: wrap;
+}
+
+/* Horizontal reverse direction */
+.infinity-stack--reverse[style*="row"] {
+  flex-direction: row-reverse;
+}
+
+/* Dividers */
+.infinity-stack--divided {
+  gap: 0;
+}
+
+.infinity-stack--divided > .infinity-stack__divider {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--infinity-border, #e5e7eb);
+}
+
+.infinity-stack--divided[style*="column"] > .infinity-stack__divider {
+  margin-block: calc(var(--infinity-stack-gap, 16px) / 2);
+}
+
+.infinity-stack--divided[style*="row"] > .infinity-stack__divider {
+  margin-inline: calc(var(--infinity-stack-gap, 16px) / 2);
+}
+
+/* Responsive directions */
+@media (min-width: 640px) {
+  .infinity-stack {
+    flex-direction: var(
+      --infinity-stack-sm,
+      var(--infinity-stack-direction, column)
+    );
+  }
+}
+
+@media (min-width: 768px) {
+  .infinity-stack {
+    flex-direction: var(
+      --infinity-stack-md,
+      var(
+        --infinity-stack-sm,
+        var(--infinity-stack-direction, column)
+      )
+    );
+  }
+}
+
+@media (min-width: 1024px) {
+  .infinity-stack {
+    flex-direction: var(
+      --infinity-stack-lg,
+      var(
+        --infinity-stack-md,
+        var(
+          --infinity-stack-sm,
+          var(--infinity-stack-direction, column)
+        )
+      )
+    );
+  }
+}
+
+@media (min-width: 1280px) {
+  .infinity-stack {
+    flex-direction: var(
+      --infinity-stack-xl,
+      var(
+        --infinity-stack-lg,
+        var(
+          --infinity-stack-md,
+          var(
+            --infinity-stack-sm,
+            var(--infinity-stack-direction, column)
+          )
+        )
+      )
+    );
+  }
+}

@@ -1,0 +1,474 @@
+
+/* =========================================
+   Infinity Solution - Typography
+========================================= */
+
+.infinity-text,
+.infinity-heading,
+.infinity-label,
+.infinity-caption,
+.infinity-code,
+.infinity-blockquote {
+  font-family: var(--ds-font-family-sans, "Geist", sans-serif);
+  margin: 0;
+  font-optical-sizing: auto;
+  overflow-wrap: break-word;
+}
+
+/* =========================================
+   Font Sizes
+========================================= */
+
+.infinity-text--xs,
+.infinity-heading--xs,
+.infinity-label--xs,
+.infinity-caption--xs,
+.infinity-code--xs,
+.infinity-blockquote--xs {
+  font-size: 0.75rem;
+}
+
+.infinity-text--sm,
+.infinity-heading--sm,
+.infinity-label--sm,
+.infinity-caption--sm,
+.infinity-code--sm,
+.infinity-blockquote--sm {
+  font-size: 0.875rem;
+}
+
+.infinity-text--md,
+.infinity-heading--md,
+.infinity-label--md,
+.infinity-caption--md,
+.infinity-code--md,
+.infinity-blockquote--md {
+  font-size: 1rem;
+}
+
+.infinity-text--lg,
+.infinity-heading--lg,
+.infinity-label--lg,
+.infinity-caption--lg,
+.infinity-code--lg,
+.infinity-blockquote--lg {
+  font-size: 1.125rem;
+}
+
+.infinity-text--xl,
+.infinity-heading--xl,
+.infinity-label--xl,
+.infinity-caption--xl,
+.infinity-code--xl,
+.infinity-blockquote--xl {
+  font-size: 1.25rem;
+}
+
+.infinity-text--2xl,
+.infinity-heading--2xl,
+.infinity-label--2xl,
+.infinity-caption--2xl,
+.infinity-code--2xl,
+.infinity-blockquote--2xl {
+  font-size: 1.5rem;
+}
+
+.infinity-text--3xl,
+.infinity-heading--3xl,
+.infinity-label--3xl,
+.infinity-caption--3xl,
+.infinity-code--3xl,
+.infinity-blockquote--3xl {
+  font-size: 1.875rem;
+}
+
+.infinity-text--4xl,
+.infinity-heading--4xl,
+.infinity-label--4xl,
+.infinity-caption--4xl,
+.infinity-code--4xl,
+.infinity-blockquote--4xl {
+  font-size: 2.25rem;
+}
+
+.infinity-text--5xl,
+.infinity-heading--5xl,
+.infinity-label--5xl,
+.infinity-caption--5xl,
+.infinity-code--5xl,
+.infinity-blockquote--5xl {
+  font-size: 3rem;
+}
+
+.infinity-text--6xl,
+.infinity-heading--6xl,
+.infinity-label--6xl,
+.infinity-caption--6xl,
+.infinity-code--6xl,
+.infinity-blockquote--6xl {
+  font-size: 3.75rem;
+}
+
+/* =========================================
+   Font Weights
+========================================= */
+
+.infinity-text--weight-regular,
+.infinity-heading--weight-regular,
+.infinity-label--weight-regular,
+.infinity-caption--weight-regular,
+.infinity-code--weight-regular,
+.infinity-blockquote--weight-regular {
+  font-weight: 400;
+}
+
+.infinity-text--weight-medium,
+.infinity-heading--weight-medium,
+.infinity-label--weight-medium,
+.infinity-caption--weight-medium,
+.infinity-code--weight-medium,
+.infinity-blockquote--weight-medium {
+  font-weight: 500;
+}
+
+.infinity-text--weight-semibold,
+.infinity-heading--weight-semibold,
+.infinity-label--weight-semibold,
+.infinity-caption--weight-semibold,
+.infinity-code--weight-semibold,
+.infinity-blockquote--weight-semibold {
+  font-weight: 600;
+}
+
+.infinity-text--weight-bold,
+.infinity-heading--weight-bold,
+.infinity-label--weight-bold,
+.infinity-caption--weight-bold,
+.infinity-code--weight-bold,
+.infinity-blockquote--weight-bold {
+  font-weight: 700;
+}
+
+/* =========================================
+   Colors
+========================================= */
+
+.infinity-text--color-default,
+.infinity-heading--color-default,
+.infinity-label--color-default,
+.infinity-caption--color-default,
+.infinity-code--color-default,
+.infinity-blockquote--color-default {
+  color: var(--infinity-text, #252936);
+}
+
+.infinity-text--color-secondary,
+.infinity-heading--color-secondary,
+.infinity-label--color-secondary,
+.infinity-caption--color-secondary,
+.infinity-code--color-secondary,
+.infinity-blockquote--color-secondary {
+  color: var(--infinity-text-secondary, #737987);
+}
+
+.infinity-text--color-muted,
+.infinity-heading--color-muted,
+.infinity-label--color-muted,
+.infinity-caption--color-muted,
+.infinity-code--color-muted,
+.infinity-blockquote--color-muted {
+  color: var(--infinity-text-muted, #9ca3af);
+}
+
+.infinity-text--color-primary,
+.infinity-heading--color-primary,
+.infinity-label--color-primary,
+.infinity-caption--color-primary,
+.infinity-code--color-primary,
+.infinity-blockquote--color-primary {
+  color: var(--infinity-primary, #635bdb);
+}
+
+.infinity-text--color-success,
+.infinity-heading--color-success,
+.infinity-label--color-success,
+.infinity-caption--color-success,
+.infinity-code--color-success,
+.infinity-blockquote--color-success {
+  color: var(--infinity-success, #16a34a);
+}
+
+.infinity-text--color-warning,
+.infinity-heading--color-warning,
+.infinity-label--color-warning,
+.infinity-caption--color-warning,
+.infinity-code--color-warning,
+.infinity-blockquote--color-warning {
+  color: var(--infinity-warning, #d97706);
+}
+
+.infinity-text--color-danger,
+.infinity-heading--color-danger,
+.infinity-label--color-danger,
+.infinity-caption--color-danger,
+.infinity-code--color-danger,
+.infinity-blockquote--color-danger {
+  color: var(--infinity-danger, #dc2626);
+}
+
+.infinity-text--color-info,
+.infinity-heading--color-info,
+.infinity-label--color-info,
+.infinity-caption--color-info,
+.infinity-code--color-info,
+.infinity-blockquote--color-info {
+  color: var(--infinity-info, #0284c7);
+}
+
+/* =========================================
+   Text Alignment
+========================================= */
+
+.infinity-text--align-left,
+.infinity-heading--align-left,
+.infinity-label--align-left,
+.infinity-caption--align-left,
+.infinity-code--align-left,
+.infinity-blockquote--align-left {
+  text-align: left;
+}
+
+.infinity-text--align-center,
+.infinity-heading--align-center,
+.infinity-label--align-center,
+.infinity-caption--align-center,
+.infinity-code--align-center,
+.infinity-blockquote--align-center {
+  text-align: center;
+}
+
+.infinity-text--align-right,
+.infinity-heading--align-right,
+.infinity-label--align-right,
+.infinity-caption--align-right,
+.infinity-code--align-right,
+.infinity-blockquote--align-right {
+  text-align: right;
+}
+
+/* =========================================
+   Text Transform
+========================================= */
+
+.infinity-text--transform-none,
+.infinity-heading--transform-none,
+.infinity-label--transform-none,
+.infinity-caption--transform-none,
+.infinity-code--transform-none,
+.infinity-blockquote--transform-none {
+  text-transform: none;
+}
+
+.infinity-text--transform-uppercase,
+.infinity-heading--transform-uppercase,
+.infinity-label--transform-uppercase,
+.infinity-caption--transform-uppercase,
+.infinity-code--transform-uppercase,
+.infinity-blockquote--transform-uppercase {
+  text-transform: uppercase;
+}
+
+.infinity-text--transform-lowercase,
+.infinity-heading--transform-lowercase,
+.infinity-label--transform-lowercase,
+.infinity-caption--transform-lowercase,
+.infinity-code--transform-lowercase,
+.infinity-blockquote--transform-lowercase {
+  text-transform: lowercase;
+}
+
+.infinity-text--transform-capitalize,
+.infinity-heading--transform-capitalize,
+.infinity-label--transform-capitalize,
+.infinity-caption--transform-capitalize,
+.infinity-code--transform-capitalize,
+.infinity-blockquote--transform-capitalize {
+  text-transform: capitalize;
+}
+
+/* =========================================
+   Text Decoration
+========================================= */
+
+.infinity-text--italic,
+.infinity-heading--italic,
+.infinity-label--italic,
+.infinity-caption--italic,
+.infinity-code--italic,
+.infinity-blockquote--italic {
+  font-style: italic;
+}
+
+.infinity-text--underline,
+.infinity-heading--underline,
+.infinity-label--underline,
+.infinity-caption--underline,
+.infinity-code--underline,
+.infinity-blockquote--underline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =========================================
+   Truncation and Line Clamp
+========================================= */
+
+.infinity-text--truncate,
+.infinity-heading--truncate,
+.infinity-label--truncate,
+.infinity-caption--truncate,
+.infinity-code--truncate,
+.infinity-blockquote--truncate {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.infinity-text--line-clamp,
+.infinity-heading--line-clamp,
+.infinity-label--line-clamp,
+.infinity-caption--line-clamp,
+.infinity-code--line-clamp,
+.infinity-blockquote--line-clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(
+    --infinity-typography-line-clamp,
+    2
+  );
+  line-clamp: var(
+    --infinity-typography-line-clamp,
+    2
+  );
+}
+
+/* =========================================
+   Text
+========================================= */
+
+.infinity-text {
+  display: inline;
+  line-height: 1.5;
+}
+
+/* =========================================
+   Heading
+========================================= */
+
+.infinity-heading {
+  display: block;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+.infinity-heading--xs {
+  line-height: 1.4;
+}
+
+.infinity-heading--sm {
+  line-height: 1.4;
+}
+
+.infinity-heading--md {
+  line-height: 1.35;
+}
+
+/* =========================================
+   Label
+========================================= */
+
+.infinity-label {
+  display: inline-block;
+  line-height: 1.4;
+  cursor: inherit;
+}
+
+/* =========================================
+   Caption
+========================================= */
+
+.infinity-caption {
+  display: inline-block;
+  line-height: 1.4;
+}
+
+/* =========================================
+   Code
+========================================= */
+
+.infinity-code {
+  font-family: var(
+    --ds-font-family-mono,
+    "Geist Mono",
+    monospace
+  );
+  font-size: 0.875em;
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  background: var(--infinity-surface-secondary, #f3f4f6);
+  color: var(--infinity-text, #252936);
+  overflow-wrap: anywhere;
+}
+
+.infinity-code--block {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--infinity-border, #e5e7eb);
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.6;
+}
+
+/* =========================================
+   Blockquote
+========================================= */
+
+.infinity-blockquote {
+  display: block;
+  padding: 12px 18px;
+  border-left: 3px solid var(--infinity-primary, #635bdb);
+  line-height: 1.65;
+  background: var(--infinity-surface-secondary, #f8f9fc);
+  border-radius: 0 6px 6px 0;
+}
+
+/* =========================================
+   Dark Theme
+========================================= */
+
+[data-theme="dark"] .infinity-code {
+  background: var(--infinity-surface-secondary, #272b35);
+}
+
+[data-theme="dark"] .infinity-blockquote {
+  background: var(--infinity-surface-secondary, #272b35);
+}
+
+/* =========================================
+   Responsive Typography
+========================================= */
+
+@media (max-width: 640px) {
+  .infinity-heading--5xl {
+    font-size: 2.25rem;
+  }
+
+  .infinity-heading--6xl {
+    font-size: 2.75rem;
+  }
+}

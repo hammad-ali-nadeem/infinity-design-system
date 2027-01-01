@@ -1,0 +1,126 @@
+
+.infinity-avatar {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  box-sizing: border-box;
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
+  vertical-align: middle;
+  user-select: none;
+}
+
+.infinity-avatar--circle {
+  border-radius: 50%;
+}
+
+.infinity-avatar--square {
+  border-radius: var(--ds-radius-md);
+}
+
+.infinity-avatar__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.infinity-avatar__initials,
+.infinity-avatar__fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+}
+
+.infinity-avatar__initials {
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
+}
+
+/* Sizes */
+
+.infinity-avatar--xs {
+  width: 24px;
+  height: 24px;
+  font-size: 9px;
+}
+
+.infinity-avatar--sm {
+  width: 32px;
+  height: 32px;
+  font-size: 11px;
+}
+
+.infinity-avatar--md {
+  width: 40px;
+  height: 40px;
+  font-size: 13px;
+}
+
+.infinity-avatar--lg {
+  width: 48px;
+  height: 48px;
+  font-size: 15px;
+}
+
+.infinity-avatar--xl {
+  width: 64px;
+  height: 64px;
+  font-size: 19px;
+}
+
+.infinity-avatar--2xl {
+  width: 80px;
+  height: 80px;
+  font-size: 24px;
+}
+
+/* Status indicator */
+
+.infinity-avatar__status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 25%;
+  height: 25%;
+  min-width: 8px;
+  min-height: 8px;
+  box-sizing: border-box;
+  border: 2px solid var(--ds-surface);
+  border-radius: 50%;
+}
+
+.infinity-avatar--xs .infinity-avatar__status,
+.infinity-avatar--sm .infinity-avatar__status {
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+  min-height: 9px;
+  border-width: 1.5px;
+}
+
+.infinity-avatar__status--online {
+  background: var(--ds-success);
+}
+
+.infinity-avatar__status--offline {
+  background: var(--ds-text-secondary);
+}
+
+.infinity-avatar__status--away {
+  background: var(--ds-warning);
+}
+
+.infinity-avatar__status--busy {
+  background: var(--ds-danger);
+}

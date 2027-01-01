@@ -1,0 +1,205 @@
+
+.infinity-color-picker {
+  width: 100%;
+  color: var(--infinity-text, #1f2937);
+  font-family: inherit;
+}
+
+.infinity-color-picker__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--infinity-text, #1f2937);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.infinity-color-picker__required {
+  margin-left: 3px;
+  color: var(--infinity-danger, #dc2626);
+}
+
+.infinity-color-picker__description {
+  margin: 0 0 12px;
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.infinity-color-picker__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.infinity-color-picker__preview {
+  position: relative;
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  overflow: hidden;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.infinity-color-picker__native {
+  position: absolute;
+  inset: -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 16px);
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.infinity-color-picker__hex-wrapper {
+  display: flex;
+  min-width: 0;
+  height: 42px;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: 8px;
+  background: var(--infinity-surface, #ffffff);
+}
+
+.infinity-color-picker__hex-wrapper:focus-within {
+  border-color: var(--infinity-primary, #2563eb);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--infinity-primary, #2563eb) 12%, transparent);
+}
+
+.infinity-color-picker__hex-prefix {
+  padding-left: 11px;
+  color: var(--infinity-text-muted, #9ca3af);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.infinity-color-picker__hex-input {
+  width: 110px;
+  min-width: 0;
+  height: 100%;
+  padding: 0 11px 0 8px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--infinity-text, #1f2937);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.infinity-color-picker__presets {
+  margin-top: 15px;
+}
+
+.infinity-color-picker__presets-label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.infinity-color-picker__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.infinity-color-picker__swatch {
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 2px solid var(--infinity-surface, #ffffff);
+  border-radius: 50%;
+  outline: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    outline-color 0.15s ease;
+}
+
+.infinity-color-picker__swatch:hover {
+  transform: scale(1.12);
+}
+
+.infinity-color-picker__swatch--selected {
+  outline-color: var(--infinity-primary, #2563eb);
+}
+
+.infinity-color-picker__swatch--light {
+  outline-color: var(--infinity-border, #d1d5db);
+}
+
+.infinity-color-picker__swatch--light.infinity-color-picker__swatch--selected {
+  outline-color: var(--infinity-primary, #2563eb);
+}
+
+.infinity-color-picker__helper,
+.infinity-color-picker__error {
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.infinity-color-picker__helper {
+  color: var(--infinity-text-secondary, #6b7280);
+}
+
+.infinity-color-picker__error {
+  color: var(--infinity-danger, #dc2626);
+}
+
+.infinity-color-picker--sm .infinity-color-picker__preview,
+.infinity-color-picker--sm .infinity-color-picker__hex-wrapper {
+  height: 34px;
+}
+
+.infinity-color-picker--sm .infinity-color-picker__preview {
+  width: 34px;
+  flex-basis: 34px;
+}
+
+.infinity-color-picker--sm .infinity-color-picker__swatch {
+  width: 23px;
+  height: 23px;
+}
+
+.infinity-color-picker--lg .infinity-color-picker__preview,
+.infinity-color-picker--lg .infinity-color-picker__hex-wrapper {
+  height: 48px;
+}
+
+.infinity-color-picker--lg .infinity-color-picker__preview {
+  width: 48px;
+  flex-basis: 48px;
+}
+
+.infinity-color-picker--lg .infinity-color-picker__swatch {
+  width: 31px;
+  height: 31px;
+}
+
+.infinity-color-picker--disabled {
+  opacity: 0.55;
+}
+
+.infinity-color-picker--disabled .infinity-color-picker__preview,
+.infinity-color-picker--disabled .infinity-color-picker__swatch {
+  cursor: not-allowed;
+}
+
+.infinity-color-picker--error .infinity-color-picker__hex-wrapper {
+  border-color: var(--infinity-danger, #dc2626);
+}
+
+@media (max-width: 480px) {
+  .infinity-color-picker__swatches {
+    gap: 8px;
+  }
+}

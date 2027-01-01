@@ -1,0 +1,204 @@
+
+.infinity-donut-chart {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--infinity-text, #1f2937);
+  font-family: inherit;
+}
+
+.infinity-donut-chart__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.infinity-donut-chart__title {
+  margin: 0;
+  color: var(--infinity-heading, #111827);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.infinity-donut-chart__description {
+  margin: 0;
+  color: var(--infinity-muted, #6b7280);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.infinity-donut-chart__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  min-width: 0;
+}
+
+.infinity-donut-chart__visual {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.infinity-donut-chart__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.infinity-donut-chart__slice {
+  cursor: pointer;
+  outline: none;
+  stroke: var(--infinity-surface, #ffffff);
+  stroke-width: 1.5;
+  transition:
+    filter 160ms ease,
+    opacity 160ms ease;
+}
+
+.infinity-donut-chart__slice:hover,
+.infinity-donut-chart__slice:focus-visible,
+.infinity-donut-chart__slice--active {
+  filter: brightness(1.08);
+  stroke-width: 2.5;
+}
+
+.infinity-donut-chart__slice:focus-visible {
+  stroke: var(--infinity-focus, #111827);
+}
+
+.infinity-donut-chart__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  width: 48%;
+  max-width: 160px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  text-align: center;
+}
+
+.infinity-donut-chart__center-label {
+  color: var(--infinity-muted, #6b7280);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.infinity-donut-chart__center-value {
+  color: var(--infinity-heading, #111827);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.infinity-donut-chart__legend {
+  display: flex;
+  min-width: 180px;
+  max-width: 320px;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.infinity-donut-chart__legend-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.infinity-donut-chart__legend-item:hover,
+.infinity-donut-chart__legend-item--active {
+  border-color: var(--infinity-border, #e5e7eb);
+  background: var(--infinity-hover, #f9fafb);
+}
+
+.infinity-donut-chart__legend-item:focus-visible {
+  outline: 2px solid var(--infinity-focus, #6366f1);
+  outline-offset: 2px;
+}
+
+.infinity-donut-chart__legend-color {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 3px;
+}
+
+.infinity-donut-chart__legend-label {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: var(--infinity-text, #374151);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.infinity-donut-chart__legend-value {
+  color: var(--infinity-heading, #111827);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.infinity-donut-chart__legend-percentage {
+  min-width: 42px;
+  color: var(--infinity-muted, #6b7280);
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.infinity-donut-chart__empty {
+  display: flex;
+  min-height: 220px;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border: 1px dashed var(--infinity-border, #d1d5db);
+  border-radius: 8px;
+  color: var(--infinity-muted, #6b7280);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .infinity-donut-chart__content {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .infinity-donut-chart__visual {
+    max-width: 100%;
+  }
+
+  .infinity-donut-chart__legend {
+    width: 100%;
+    max-width: none;
+    flex-basis: auto;
+  }
+}

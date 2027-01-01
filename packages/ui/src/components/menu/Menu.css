@@ -1,0 +1,149 @@
+
+.infinity-menu {
+  width: 100%;
+  min-width: 180px;
+  color: var(--ds-text);
+  font-family: inherit;
+}
+
+.infinity-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border-radius: var(--ds-radius-md, 8px);
+  background: var(--ds-surface);
+}
+
+.infinity-menu--bordered .infinity-menu__list {
+  border: 1px solid var(--ds-border);
+}
+
+.infinity-menu--compact .infinity-menu__list {
+  gap: 0;
+  padding: 4px;
+}
+
+.infinity-menu__item {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ds-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.infinity-menu__item:hover:not(:disabled) {
+  background: var(--ds-background);
+}
+
+.infinity-menu__item:focus-visible {
+  outline: 2px solid var(--ds-primary);
+  outline-offset: -2px;
+}
+
+.infinity-menu__item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.infinity-menu__icon {
+  display: inline-flex;
+  flex: 0 0 18px;
+  align-items: center;
+  justify-content: center;
+  color: var(--ds-text-secondary);
+}
+
+.infinity-menu__icon > * {
+  max-width: 18px;
+  max-height: 18px;
+}
+
+.infinity-menu__content {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.infinity-menu__label {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+}
+
+.infinity-menu__description {
+  color: var(--ds-text-secondary);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.infinity-menu__shortcut {
+  flex-shrink: 0;
+  color: var(--ds-text-secondary);
+  font-size: 11px;
+}
+
+.infinity-menu__separator {
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--ds-border);
+}
+
+.infinity-menu__item--danger {
+  color: var(--ds-danger);
+}
+
+.infinity-menu__item--danger .infinity-menu__icon {
+  color: var(--ds-danger);
+}
+
+.infinity-menu--primary .infinity-menu__item:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ds-primary) 9%, transparent);
+  color: var(--ds-primary);
+}
+
+.infinity-menu--sm .infinity-menu__item {
+  gap: 8px;
+  padding: 6px 8px;
+}
+
+.infinity-menu--sm .infinity-menu__label {
+  font-size: 12px;
+}
+
+.infinity-menu--md .infinity-menu__item {
+  padding: 9px 10px;
+}
+
+.infinity-menu--lg .infinity-menu__item {
+  gap: 12px;
+  padding: 12px;
+}
+
+.infinity-menu--lg .infinity-menu__label {
+  font-size: 14px;
+}
+
+.infinity-menu--compact .infinity-menu__item {
+  padding: 7px 8px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-menu__item {
+    transition: none;
+  }
+}

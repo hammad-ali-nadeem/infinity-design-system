@@ -1,0 +1,163 @@
+
+.infinity-textarea {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-family: inherit;
+}
+
+.infinity-textarea--full-width {
+  width: 100%;
+}
+
+.infinity-textarea__label {
+  color: var(--ds-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.infinity-textarea__required {
+  color: var(--ds-danger);
+}
+
+.infinity-textarea__field {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.infinity-textarea__field::placeholder {
+  color: var(--ds-text-secondary);
+  opacity: 0.75;
+}
+
+.infinity-textarea__field:hover:not(:disabled):not(:read-only) {
+  border-color: var(--ds-text-secondary);
+}
+
+.infinity-textarea__field:focus-visible {
+  outline: none;
+  border-color: var(--ds-primary);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--ds-primary) 16%, transparent);
+}
+
+/* Sizes */
+
+.infinity-textarea--sm .infinity-textarea__field {
+  min-height: 76px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.infinity-textarea--md .infinity-textarea__field {
+  min-height: 104px;
+}
+
+.infinity-textarea--lg .infinity-textarea__field {
+  min-height: 144px;
+  padding: 12px 14px;
+  font-size: 15px;
+}
+
+/* Status */
+
+.infinity-textarea--error .infinity-textarea__field {
+  border-color: var(--ds-danger);
+}
+
+.infinity-textarea--error .infinity-textarea__field:focus-visible {
+  border-color: var(--ds-danger);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--ds-danger) 16%, transparent);
+}
+
+.infinity-textarea--success .infinity-textarea__field {
+  border-color: var(--ds-success);
+}
+
+/* Resize behavior */
+
+.infinity-textarea--resize-none .infinity-textarea__field {
+  resize: none;
+}
+
+.infinity-textarea--resize-vertical .infinity-textarea__field {
+  resize: vertical;
+}
+
+.infinity-textarea--resize-horizontal .infinity-textarea__field {
+  resize: horizontal;
+}
+
+.infinity-textarea--resize-both .infinity-textarea__field {
+  resize: both;
+}
+
+/* Footer */
+
+.infinity-textarea__footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.infinity-textarea__message,
+.infinity-textarea__count {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.infinity-textarea__message {
+  color: var(--ds-text-secondary);
+}
+
+.infinity-textarea__message--error {
+  color: var(--ds-danger);
+}
+
+.infinity-textarea__count {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--ds-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Disabled and readonly */
+
+.infinity-textarea--disabled .infinity-textarea__field {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background: var(--ds-surface-raised);
+}
+
+.infinity-textarea--readonly .infinity-textarea__field {
+  cursor: default;
+  background: var(--ds-surface);
+  
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-textarea__field {
+    transition: none;
+  }
+}

@@ -1,0 +1,137 @@
+
+.infinity-line-chart {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--infinity-text, #1f2937);
+  font-family: inherit;
+}
+
+.infinity-line-chart__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.infinity-line-chart__title {
+  margin: 0;
+  color: var(--infinity-heading, #111827);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.infinity-line-chart__description {
+  margin: 0;
+  color: var(--infinity-text-muted, #6b7280);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.infinity-line-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.infinity-line-chart__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--infinity-text-secondary, #4b5563);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.infinity-line-chart__legend-marker {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+}
+
+.infinity-line-chart__canvas {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+.infinity-line-chart__canvas svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.infinity-line-chart__grid-line {
+  stroke: var(--infinity-border-subtle, #e5e7eb);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.infinity-line-chart__axis-line {
+  stroke: var(--infinity-border, #d1d5db);
+  stroke-width: 1;
+}
+
+.infinity-line-chart__axis-label {
+  fill: var(--infinity-text-muted, #6b7280);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.infinity-line-chart__line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.infinity-line-chart__point {
+  stroke: var(--infinity-surface, #ffffff);
+  stroke-width: 2;
+  cursor: crosshair;
+  outline: none;
+  transition:
+    r 150ms ease,
+    stroke-width 150ms ease;
+}
+
+.infinity-line-chart__point:hover {
+  stroke-width: 3;
+}
+
+.infinity-line-chart__point:focus-visible {
+  stroke: var(--infinity-focus-ring, #1d4ed8);
+  stroke-width: 3;
+  outline: none;
+}
+
+.infinity-line-chart__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border: 1px dashed var(--infinity-border, #d1d5db);
+  border-radius: var(--infinity-radius-md, 8px);
+  color: var(--infinity-text-muted, #6b7280);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .infinity-line-chart {
+    gap: 12px;
+  }
+
+  .infinity-line-chart__legend {
+    gap: 8px 14px;
+  }
+
+  .infinity-line-chart__axis-label {
+    font-size: 10px;
+  }
+}

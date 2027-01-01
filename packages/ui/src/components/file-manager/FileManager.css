@@ -1,0 +1,1022 @@
+
+.infinity-file-manager {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--infinity-border, #e5e7eb);
+  border-radius: var(--infinity-radius-lg, 10px);
+  background: var(--infinity-surface, #ffffff);
+  color: var(--infinity-text, #1f2937);
+  font-family: inherit;
+}
+
+.infinity-file-manager button,
+.infinity-file-manager input,
+.infinity-file-manager select {
+  font-family: inherit;
+}
+
+.infinity-file-manager button:focus-visible,
+.infinity-file-manager input:focus-visible,
+.infinity-file-manager select:focus-visible {
+  outline: 2px solid var(--infinity-primary, #4f46e5);
+  outline-offset: 2px;
+}
+
+.infinity-file-manager button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.infinity-file-manager__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px;
+  border-bottom: 1px solid var(--infinity-border, #e5e7eb);
+}
+
+.infinity-file-manager__title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.infinity-file-manager__title h3 {
+  margin: 0;
+  color: var(--infinity-heading, #111827);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.infinity-file-manager__title span {
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: var(--infinity-surface-secondary, #f3f4f6);
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 11px;
+}
+
+.infinity-file-manager__header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.infinity-file-manager__primary-button,
+.infinity-file-manager__secondary-button {
+  display: inline-flex;
+  min-height: 35px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: var(--infinity-radius-md, 7px);
+  background: var(--infinity-surface, #ffffff);
+  color: var(--infinity-text, #374151);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.infinity-file-manager__primary-button {
+  border-color: var(--infinity-primary, #4f46e5);
+  background: var(--infinity-primary, #4f46e5);
+  color: #ffffff;
+}
+
+.infinity-file-manager__primary-button:hover:not(:disabled) {
+  background: var(--infinity-primary-hover, #4338ca);
+}
+
+.infinity-file-manager__secondary-button:hover:not(:disabled) {
+  border-color: var(--infinity-primary-border, #a5b4fc);
+  background: var(--infinity-surface-secondary, #f9fafb);
+}
+
+.infinity-file-manager__new-folder {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--infinity-border, #e5e7eb);
+  background: var(--infinity-surface-secondary, #f9fafb);
+}
+
+.infinity-file-manager__new-folder input {
+  width: min(260px, 100%);
+  min-height: 34px;
+  padding: 7px 9px;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: 5px;
+  background: var(--infinity-surface, #ffffff);
+  color: var(--infinity-text, #1f2937);
+  font-size: 12px;
+}
+
+.infinity-file-manager__new-folder button {
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: 5px;
+  background: var(--infinity-surface, #ffffff);
+  color: var(--infinity-text, #374151);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.infinity-file-manager__new-folder button:first-of-type {
+  border-color: var(--infinity-primary, #4f46e5);
+  background: var(--infinity-primary, #4f46e5);
+  color: #ffffff;
+}
+
+.infinity-file-manager__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--infinity-border, #e5e7eb);
+}
+
+.infinity-file-manager__search {
+  display: flex;
+  width: min(320px, 100%);
+  min-height: 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: 6px;
+  background: var(--infinity-surface, #ffffff);
+  color: var(--infinity-text-secondary, #6b7280);
+}
+
+.infinity-file-manager__search > span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.infinity-file-manager__search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--infinity-text, #1f2937);
+  font-size: 12px;
+}
+
+.infinity-file-manager__search input:focus-visible {
+  outline: none;
+}
+
+.infinity-file-manager__toolbar-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.infinity-file-manager__toolbar-controls select {
+  min-height: 34px;
+  max-width: 150px;
+  padding: 6px 8px;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: 5px;
+  background: var(--infinity-surface, #ffffff);
+  color: var(--infinity-text, #374151);
+  font-size: 11px;
+}
+
+.infinity-file-manager__sort-direction {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: 5px;
+  background: var(--infinity-surface, #ffffff);
+  color: var(--infinity-text, #374151);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.infinity-file-manager__view-toggle {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: 5px;
+}
+
+.infinity-file-manager__view-toggle button {
+  width: 34px;
+  height: 32px;
+  border: 0;
+  background: var(--infinity-surface, #ffffff);
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.infinity-file-manager__view-toggle button + button {
+  border-left: 1px solid var(--infinity-border, #e5e7eb);
+}
+
+.infinity-file-manager__view-toggle button.is-active {
+  background: var(--infinity-primary-light, #eef2ff);
+  color: var(--infinity-primary, #4f46e5);
+}
+
+.infinity-file-manager__breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--infinity-border, #e5e7eb);
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 11px;
+}
+
+.infinity-file-manager__breadcrumbs button {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--infinity-primary, #4f46e5);
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.infinity-file-manager__breadcrumbs button[aria-current="location"] {
+  color: var(--infinity-text, #1f2937);
+  font-weight: 650;
+}
+
+.infinity-file-manager__breadcrumb-separator {
+  margin-right: 7px;
+  color: var(--infinity-text-muted, #9ca3af);
+}
+
+.infinity-file-manager__selection-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--infinity-border, #e5e7eb);
+  background: var(--infinity-primary-light, #eef2ff);
+  color: var(--infinity-text, #374151);
+  font-size: 12px;
+}
+
+.infinity-file-manager__selection-bar > span {
+  font-weight: 650;
+}
+
+.infinity-file-manager__selection-bar button {
+  padding: 4px 7px;
+  border: 0;
+  background: transparent;
+  color: var(--infinity-primary, #4338ca);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.infinity-file-manager__selection-bar button.infinity-file-manager__delete-button {
+  margin-left: auto;
+  color: var(--infinity-danger, #dc2626);
+  font-weight: 650;
+}
+
+.infinity-file-manager__content {
+  display: flex;
+  min-height: 250px;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+}
+
+.infinity-file-manager__folders,
+.infinity-file-manager__files {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.infinity-file-manager__folders h4,
+.infinity-file-manager__files h4 {
+  margin: 0;
+  color: var(--infinity-heading, #111827);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.infinity-file-manager__folder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 9px;
+}
+
+.infinity-file-manager__folder-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--infinity-border, #e5e7eb);
+  border-radius: 7px;
+  background: var(--infinity-surface, #ffffff);
+}
+
+.infinity-file-manager__folder-card:hover {
+  border-color: var(--infinity-primary-border, #a5b4fc);
+}
+
+.infinity-file-manager__folder-open {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--infinity-text, #374151);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.infinity-file-manager__folder-open > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.infinity-file-manager__folder-icon {
+  color: var(--infinity-warning, #d97706);
+  font-size: 21px;
+}
+
+.infinity-file-manager__folder-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.infinity-file-manager__folder-actions button {
+  width: 25px;
+  height: 25px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--infinity-text-secondary, #6b7280);
+  cursor: pointer;
+}
+
+.infinity-file-manager__folder-actions button:hover {
+  background: var(--infinity-surface-secondary, #f3f4f6);
+  color: var(--infinity-primary, #4f46e5);
+}
+
+.infinity-file-manager__section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.infinity-file-manager__section-heading label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.infinity-file-manager__section-heading input,
+.infinity-file-manager__file-select input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--infinity-primary, #4f46e5);
+}
+
+.infinity-file-manager__file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 12px;
+}
+
+.infinity-file-manager__file-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--infinity-border, #e5e7eb);
+  border-radius: 7px;
+  background: var(--infinity-surface, #ffffff);
+}
+
+.infinity-file-manager__file-card:hover {
+  border-color: var(--infinity-primary-border, #a5b4fc);
+}
+
+.infinity-file-manager__file-card.is-selected {
+  border-color: var(--infinity-primary, #4f46e5);
+  background: var(--infinity-primary-light, #eef2ff);
+}
+
+.infinity-file-manager__file-select {
+  position: absolute;
+  z-index: 1;
+  top: 9px;
+  left: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: 5px;
+  background: var(--infinity-surface, #ffffff);
+  cursor: pointer;
+}
+
+.infinity-file-manager__file-preview {
+  display: flex;
+  width: 100%;
+  height: 112px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--infinity-border, #e5e7eb);
+  background: var(--infinity-surface-secondary, #f9fafb);
+  cursor: pointer;
+}
+
+.infinity-file-manager__file-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.infinity-file-manager__file-icon {
+  display: inline-flex;
+  width: 48px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: 7px;
+  background: var(--infinity-surface, #ffffff);
+  color: var(--infinity-primary, #4f46e5);
+  font-size: 27px;
+}
+
+.infinity-file-manager__file-icon.is-video {
+  color: #7c3aed;
+}
+
+.infinity-file-manager__file-icon.is-audio {
+  color: #0891b2;
+}
+
+.infinity-file-manager__file-icon.is-spreadsheet {
+  color: #059669;
+}
+
+.infinity-file-manager__file-icon.is-archive {
+  color: #d97706;
+}
+
+.infinity-file-manager__file-details {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 10px 7px;
+}
+
+.infinity-file-manager__file-name {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--infinity-text, #1f2937);
+  font-size: 11px;
+  font-weight: 650;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.infinity-file-manager__file-details > span {
+  overflow: hidden;
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.infinity-file-manager__file-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: 4px 7px 7px;
+}
+
+.infinity-file-manager__file-actions button {
+  width: 27px;
+  height: 26px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--infinity-text-secondary, #6b7280);
+  cursor: pointer;
+}
+
+.infinity-file-manager__file-actions button:hover:not(:disabled) {
+  background: var(--infinity-surface-secondary, #f3f4f6);
+  color: var(--infinity-primary, #4f46e5);
+}
+
+.infinity-file-manager__rename-input {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 5px;
+  border: 1px solid var(--infinity-primary, #4f46e5);
+  border-radius: 4px;
+  background: var(--infinity-surface, #ffffff);
+  color: var(--infinity-text, #1f2937);
+  font-size: 11px;
+}
+
+.infinity-file-manager__file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.infinity-file-manager__file-card.is-list {
+  display: grid;
+  grid-template-columns: 25px 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+}
+
+.infinity-file-manager__file-card.is-list .infinity-file-manager__file-select {
+  position: static;
+  width: 22px;
+  height: 22px;
+}
+
+.infinity-file-manager__file-card.is-list .infinity-file-manager__file-preview {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 5px;
+}
+
+.infinity-file-manager__file-card.is-list .infinity-file-manager__file-icon {
+  width: 28px;
+  height: 32px;
+  border-radius: 4px;
+  font-size: 17px;
+}
+
+.infinity-file-manager__file-card.is-list .infinity-file-manager__file-details {
+  padding: 0;
+}
+
+.infinity-file-manager__file-card.is-list .infinity-file-manager__file-actions {
+  padding: 0;
+}
+
+.infinity-file-manager__empty {
+  display: flex;
+  min-height: 190px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 7px;
+  border: 1px dashed var(--infinity-border-strong, #cbd5e1);
+  border-radius: 7px;
+  color: var(--infinity-text-secondary, #6b7280);
+  text-align: center;
+}
+
+.infinity-file-manager__empty > span {
+  font-size: 30px;
+}
+
+.infinity-file-manager__empty strong {
+  color: var(--infinity-text, #374151);
+  font-size: 13px;
+}
+
+.infinity-file-manager__empty p {
+  margin: 0;
+  font-size: 11px;
+}
+
+.infinity-file-manager__preview-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(15 23 42 / 55%);
+}
+
+.infinity-file-manager__preview-dialog {
+  display: flex;
+  width: min(760px, 100%);
+  max-height: min(85vh, 760px);
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--infinity-border, #e5e7eb);
+  border-radius: 10px;
+  background: var(--infinity-surface, #ffffff);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 20%);
+}
+
+.infinity-file-manager__preview-header,
+.infinity-file-manager__preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+}
+
+.infinity-file-manager__preview-header {
+  border-bottom: 1px solid var(--infinity-border, #e5e7eb);
+}
+
+.infinity-file-manager__preview-header strong {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.infinity-file-manager__preview-header button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.infinity-file-manager__preview-body {
+  display: flex;
+  min-height: 180px;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 18px;
+  background: var(--infinity-surface-secondary, #f9fafb);
+}
+
+.infinity-file-manager__preview-body img,
+.infinity-file-manager__preview-body video {
+  display: block;
+  max-width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+}
+
+.infinity-file-manager__preview-body audio {
+  width: min(420px, 100%);
+}
+
+.infinity-file-manager__preview-unavailable {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--infinity-text-secondary, #6b7280);
+  text-align: center;
+}
+
+.infinity-file-manager__preview-unavailable > span {
+  font-size: 36px;
+}
+
+.infinity-file-manager__preview-unavailable strong {
+  color: var(--infinity-text, #374151);
+  font-size: 13px;
+}
+
+.infinity-file-manager__preview-unavailable p {
+  margin: 0;
+  font-size: 11px;
+}
+
+.infinity-file-manager__preview-footer {
+  border-top: 1px solid var(--infinity-border, #e5e7eb);
+}
+
+.infinity-file-manager__preview-footer > span {
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 11px;
+}
+
+@media (max-width: 650px) {
+  .infinity-file-manager__toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .infinity-file-manager__search {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .infinity-file-manager__toolbar-controls {
+    justify-content: space-between;
+  }
+
+  .infinity-file-manager__toolbar-controls select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .infinity-file-manager__file-grid {
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  }
+
+  .infinity-file-manager__file-card.is-list {
+    grid-template-columns: 22px 36px minmax(0, 1fr);
+  }
+
+  .infinity-file-manager__file-card.is-list .infinity-file-manager__file-actions {
+    grid-column: 2 / -1;
+    justify-content: flex-start;
+  }
+}
+
+/* Floating upload manager */
+
+.infinity-file-manager__upload-panel {
+  position: fixed;
+  z-index: 1100;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(480px, calc(100vh - 48px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #1e293b;
+  box-shadow:
+    0 12px 35px rgb(15 23 42 / 16%),
+    0 2px 7px rgb(15 23 42 / 7%);
+  font-family: inherit;
+}
+
+.infinity-file-manager__upload-panel-header {
+  display: flex;
+  min-height: 55px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 13px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.infinity-file-manager__upload-panel-heading {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.infinity-file-manager__upload-panel-heading strong {
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.infinity-file-manager__upload-panel-heading span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.infinity-file-manager__upload-panel-controls {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.infinity-file-manager__upload-panel-controls button {
+  display: flex;
+  width: 27px;
+  height: 27px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #64748b;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.infinity-file-manager__upload-panel-controls button:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.infinity-file-manager__upload-panel-body {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  padding: 13px;
+}
+
+.infinity-file-manager__upload-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.infinity-file-manager__upload-item-top {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.infinity-file-manager__upload-file-name {
+  overflow: hidden;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.infinity-file-manager__upload-status {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.infinity-file-manager__upload-status.is-uploading,
+.infinity-file-manager__upload-status.is-pending {
+  color: #2563eb;
+}
+
+.infinity-file-manager__upload-status.is-completed {
+  color: #16a34a;
+}
+
+.infinity-file-manager__upload-status.is-failed {
+  color: #dc2626;
+}
+
+.infinity-file-manager__upload-status.is-cancelled {
+  color: #64748b;
+}
+
+.infinity-file-manager__upload-progress-track {
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e2e8f0;
+}
+
+.infinity-file-manager__upload-progress-value {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 180ms ease;
+}
+
+.infinity-file-manager__upload-progress-value.is-uploading {
+  background: #3b82f6;
+}
+
+.infinity-file-manager__upload-progress-value.is-pending {
+  background: #94a3b8;
+}
+
+.infinity-file-manager__upload-progress-value.is-completed {
+  background: #16a34a;
+}
+
+.infinity-file-manager__upload-progress-value.is-failed {
+  background: #dc2626;
+}
+
+.infinity-file-manager__upload-progress-value.is-cancelled {
+  background: #94a3b8;
+}
+
+.infinity-file-manager__upload-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #dc2626;
+  font-size: 10px;
+}
+
+.infinity-file-manager__upload-error span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.infinity-file-manager__upload-error button {
+  flex-shrink: 0;
+  padding: 3px 7px;
+  border: 1px solid #fecaca;
+  border-radius: 4px;
+  background: #fff;
+  color: #dc2626;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.infinity-file-manager__upload-cancel {
+  align-self: flex-end;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.infinity-file-manager__upload-cancel:hover {
+  color: #dc2626;
+}
+
+.infinity-file-manager__upload-panel-footer {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 13px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.infinity-file-manager__upload-panel-footer span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.infinity-file-manager__upload-panel-footer button {
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .infinity-file-manager__upload-panel {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+  }
+}

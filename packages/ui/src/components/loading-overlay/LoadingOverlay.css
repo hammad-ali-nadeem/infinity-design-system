@@ -1,0 +1,143 @@
+
+.infinity-loading-overlay {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.infinity-loading-overlay__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  border-radius: inherit;
+  height:120px;
+}
+
+.infinity-loading-overlay__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  text-align: center;
+}
+
+.infinity-loading-overlay__spinner {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  border: 3px solid var(--ds-border, #e5e7eb);
+  border-top-color: var(--ds-primary, #6366f1);
+  border-radius: 50%;
+  animation: infinity-loading-overlay-spin 0.8s linear infinite;
+}
+
+.infinity-loading-overlay__label {
+  color: var(--ds-text, #171717);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.infinity-loading-overlay__description {
+  max-width: 28rem;
+  color: var(--ds-text-secondary, #737373);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* Backdrop variants */
+
+.infinity-loading-overlay--light
+  .infinity-loading-overlay__backdrop {
+  background: rgb(255 255 255 / 80%);
+}
+
+.infinity-loading-overlay--dark
+  .infinity-loading-overlay__backdrop {
+  background: rgb(17 24 39 / 75%);
+}
+
+.infinity-loading-overlay--dark
+  .infinity-loading-overlay__label {
+  color: #ffffff;
+}
+
+.infinity-loading-overlay--dark
+  .infinity-loading-overlay__description {
+  color: rgb(255 255 255 / 75%);
+}
+
+.infinity-loading-overlay--transparent
+  .infinity-loading-overlay__backdrop {
+  background: transparent;
+}
+
+/* Blur */
+
+.infinity-loading-overlay--blur
+  .infinity-loading-overlay__backdrop {
+  backdrop-filter: blur(4px);
+}
+
+/* Sizes */
+
+.infinity-loading-overlay--sm
+  .infinity-loading-overlay__spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-width: 2px;
+}
+
+.infinity-loading-overlay--sm
+  .infinity-loading-overlay__label {
+  font-size: 0.8125rem;
+}
+
+.infinity-loading-overlay--md
+  .infinity-loading-overlay__spinner {
+  width: 2rem;
+  height: 2rem;
+}
+
+.infinity-loading-overlay--lg
+  .infinity-loading-overlay__spinner {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-width: 4px;
+}
+
+.infinity-loading-overlay--lg
+  .infinity-loading-overlay__label {
+  font-size: 1.0625rem;
+}
+
+/* Fullscreen */
+
+.infinity-loading-overlay--fullscreen
+  .infinity-loading-overlay__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  border-radius: 0;
+}
+
+/* Animation */
+
+@keyframes infinity-loading-overlay-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-loading-overlay__spinner {
+    animation-duration: 2s;
+  }
+}

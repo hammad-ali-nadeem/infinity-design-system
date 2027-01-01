@@ -1,0 +1,91 @@
+
+.infinity-otp-input__container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.infinity-otp-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.infinity-otp-input__field {
+  box-sizing: border-box;
+  width: 44px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--infinity-border, #d1d5db);
+  border-radius: var(--infinity-radius-md, 6px);
+  outline: none;
+  background: var(--infinity-surface, #fff);
+  color: var(--infinity-text, #202124);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.infinity-otp-input__field:focus {
+  border-color: var(--infinity-primary, #2563eb);
+  box-shadow: 0 0 0 3px
+    var(--infinity-focus-ring, rgba(37, 99, 235, 0.15));
+}
+
+.infinity-otp-input--sm .infinity-otp-input__field {
+  width: 34px;
+  height: 38px;
+  font-size: 16px;
+}
+
+.infinity-otp-input--md .infinity-otp-input__field {
+  width: 44px;
+  height: 48px;
+  font-size: 20px;
+}
+
+.infinity-otp-input--lg .infinity-otp-input__field {
+  width: 54px;
+  height: 58px;
+  font-size: 24px;
+}
+
+.infinity-otp-input__field:disabled {
+  background: var(--infinity-disabled-bg, #f3f4f6);
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.infinity-otp-input__field[readonly] {
+  cursor: default;
+}
+
+.infinity-otp-input__separator {
+  color: var(--infinity-muted, #6b7280);
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .infinity-otp-input {
+    gap: 5px;
+  }
+
+  .infinity-otp-input--lg .infinity-otp-input__field {
+    width: 42px;
+    height: 46px;
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-otp-input__field {
+    transition: none;
+  }
+}

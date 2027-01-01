@@ -1,0 +1,306 @@
+
+.infinity-table {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  color: var(--infinity-text, #1f2937);
+  background: var(--infinity-surface, #ffffff);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.infinity-table__scroll {
+  width: 100%;
+  overflow-x: auto;
+  position: relative;
+}
+
+.infinity-table__element {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.infinity-table--has-fixed-columns .infinity-table__element {
+  min-width: max-content;
+}
+
+.infinity-table__caption {
+  padding: 12px 0;
+  color: var(--infinity-text-secondary, #6b7280);
+  font-size: 13px;
+  text-align: left;
+  caption-side: top;
+}
+
+.infinity-table th,
+.infinity-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--infinity-border, #e5e7eb);
+  vertical-align: middle;
+}
+
+.infinity-table th {
+  color: var(--infinity-text-secondary, #6b7280);
+  background: var(--infinity-surface-subtle, #f9fafb);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.infinity-table td {
+  color: var(--infinity-text, #1f2937);
+  background: var(--infinity-surface, #ffffff);
+}
+
+.infinity-table__header-cell {
+  text-align: left;
+}
+
+.infinity-table__align--left {
+  text-align: left;
+}
+
+.infinity-table__align--center {
+  text-align: center;
+}
+
+.infinity-table__align--right {
+  text-align: right;
+}
+
+.infinity-table__sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+}
+
+.infinity-table__sort-button:disabled {
+  cursor: not-allowed;
+}
+
+.infinity-table__sort-icon {
+  color: var(--infinity-text-muted, #9ca3af);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.infinity-table__sort-icon--asc,
+.infinity-table__sort-icon--desc {
+  color: var(--infinity-primary, #2563eb);
+}
+
+.infinity-table__sort-icon--asc {
+  transform: rotate(180deg);
+}
+
+.infinity-table__selection-cell {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  width: 44px;
+  min-width: 44px;
+  text-align: center;
+  background: var(--infinity-surface, #ffffff);
+}
+
+.infinity-table thead .infinity-table__selection-cell {
+  z-index: 5;
+  background: var(--infinity-surface-subtle, #f9fafb);
+}
+
+.infinity-table__selection-cell input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--infinity-primary, #2563eb);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* Fixed / pinned columns */
+
+.infinity-table__fixed-cell {
+  position: sticky;
+  background: var(--infinity-surface, #ffffff);
+  background-clip: padding-box;
+}
+
+.infinity-table__fixed-cell--left {
+  border-right: 1px solid var(--infinity-border, #e5e7eb);
+  box-shadow: 2px 0 4px rgb(0 0 0 / 4%);
+}
+
+.infinity-table__fixed-cell--right {
+  border-left: 1px solid var(--infinity-border, #e5e7eb);
+  box-shadow: -2px 0 4px rgb(0 0 0 / 4%);
+}
+
+.infinity-table thead .infinity-table__fixed-cell {
+  z-index: 4;
+  background: var(--infinity-surface-subtle, #f9fafb);
+}
+
+.infinity-table thead .infinity-table__fixed-cell--left,
+.infinity-table thead .infinity-table__fixed-cell--right {
+  z-index: 6;
+}
+
+.infinity-table__row--selected .infinity-table__fixed-cell {
+  background: var(--infinity-primary-subtle, #eff6ff);
+}
+
+.infinity-table--striped tbody tr:nth-child(even) .infinity-table__fixed-cell {
+  background: var(--infinity-surface-subtle, #f9fafb);
+}
+
+.infinity-table--striped tbody tr.infinity-table__row--selected .infinity-table__fixed-cell {
+  background: var(--infinity-primary-subtle, #eff6ff);
+}
+
+.infinity-table--hoverable tbody tr:hover .infinity-table__fixed-cell {
+  background: var(--infinity-surface-hover, #f3f4f6);
+}
+
+.infinity-table--hoverable tbody tr.infinity-table__row--selected:hover .infinity-table__fixed-cell {
+  background: var(--infinity-primary-subtle, #eff6ff);
+}
+
+.infinity-table__row--selected td {
+  background: var(--infinity-primary-subtle, #eff6ff);
+}
+
+.infinity-table--striped tbody tr:nth-child(even) td {
+  background: var(--infinity-surface-subtle, #f9fafb);
+}
+
+.infinity-table--striped tbody tr.infinity-table__row--selected td {
+  background: var(--infinity-primary-subtle, #eff6ff);
+}
+
+.infinity-table--hoverable tbody tr:hover td {
+  background: var(--infinity-surface-hover, #f3f4f6);
+}
+
+.infinity-table--hoverable tbody tr.infinity-table__row--selected:hover td {
+  background: var(--infinity-primary-subtle, #eff6ff);
+}
+
+.infinity-table__row--clickable {
+  cursor: pointer;
+}
+
+.infinity-table--bordered {
+  border: 1px solid var(--infinity-border, #e5e7eb);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.infinity-table--bordered th,
+.infinity-table--bordered td {
+  border-right: 1px solid var(--infinity-border, #e5e7eb);
+}
+
+.infinity-table--bordered th:last-child,
+.infinity-table--bordered td:last-child {
+  border-right: 0;
+}
+
+.infinity-table__empty {
+  height: 120px;
+  color: var(--infinity-text-muted, #9ca3af) !important;
+  text-align: center;
+}
+
+.infinity-table__loading {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--infinity-text-secondary, #6b7280);
+  background: rgb(255 255 255 / 75%);
+  font-size: 13px;
+}
+
+.infinity-table__loading-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--infinity-border, #e5e7eb);
+  border-top-color: var(--infinity-primary, #2563eb);
+  border-radius: 50%;
+  animation: infinity-table-spin 0.7s linear infinite;
+}
+
+.infinity-table__skeleton {
+  display: block;
+  width: min(100%, 140px);
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--infinity-surface-subtle, #f3f4f6) 25%,
+    var(--infinity-border, #e5e7eb) 50%,
+    var(--infinity-surface-subtle, #f3f4f6) 75%
+  );
+  background-size: 200% 100%;
+  animation: infinity-table-shimmer 1.3s ease-in-out infinite;
+}
+
+.infinity-table__skeleton--checkbox {
+  width: 16px;
+  height: 16px;
+  margin: auto;
+}
+
+.infinity-table--sm {
+  font-size: 12px;
+}
+
+.infinity-table--sm th,
+.infinity-table--sm td {
+  padding: 8px 12px;
+}
+
+.infinity-table--md th,
+.infinity-table--md td {
+  padding: 13px 16px;
+}
+
+.infinity-table--lg {
+  font-size: 15px;
+}
+
+.infinity-table--lg th,
+.infinity-table--lg td {
+  padding: 17px 20px;
+}
+
+@keyframes infinity-table-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes infinity-table-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-table__loading-spinner,
+  .infinity-table__skeleton {
+    animation: none;
+  }
+}
