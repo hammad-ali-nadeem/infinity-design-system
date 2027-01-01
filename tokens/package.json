@@ -1,14 +1,14 @@
-{
-  "name": "@infinity/tokens",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "files": ["dist", "src"],
-  "exports": {
-    "./css": "./dist/tokens.css",
-    "./json": "./src/tokens.json"
-  },
-  "scripts": {
-    "build": "node ../../scripts/build-tokens.mjs"
+  {
+    "name": "@infinity/tokens",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "files": ["dist", "src"],
+    "exports": {
+      "./css": "./dist/tokens.css",
+      "./json": "./src/tokens.json"
+    },
+    "scripts": {
+      "build": "node ../scripts/build-tokens.mjs"
+    }
   }
-}
